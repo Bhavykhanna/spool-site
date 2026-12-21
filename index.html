@@ -18,8 +18,8 @@
   <meta property="og:image:alt" content="Spool's Now playing screen on an Android phone">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=3">
-  <script src="/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="/style.css?v=4">
+  <script src="/main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,13 +74,19 @@
       <div class="demo-now">
         <span class="demo-label">Playing</span>
         <strong id="demo-title">Invincible</strong>
-        <span id="demo-meta" class="demo-meta">DEAF KEV · Energetic</span>
+        <span id="demo-meta" class="demo-meta">DEAF KEV · Energetic · Big drops</span>
         <div class="demo-buttons">
-          <button type="button" class="btn-ghost" data-act="skip">Skip</button>
-          <button type="button" class="btn" data-act="keep">Keep</button>
+          <button type="button" class="btn-ghost" data-act="skip-early">Skip now</button>
+          <button type="button" class="btn-ghost" data-act="skip-late">Skip late</button>
+          <button type="button" class="btn" data-act="keep">Let it play</button>
         </div>
       </div>
-      <p class="demo-mood" aria-live="polite">Mood now: <b id="demo-mood">learning</b></p>
+      <p id="demo-why" class="demo-why" aria-live="polite"></p>
+      <div class="demo-learn">
+        <p class="demo-mood">Mood now: <b id="demo-mood">learning</b></p>
+        <div id="demo-learned" class="demo-learned" aria-hidden="true"></div>
+      </div>
+      <p class="demo-label">Up next</p>
       <ol id="demo-queue" class="demo-queue" aria-label="Up next"></ol>
       <button type="button" class="demo-reset" data-act="reset">Start again</button>
     </div>
