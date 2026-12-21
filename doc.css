@@ -15,3 +15,5 @@
 .foot-base a { color: var(--muted); }
 .foot:has(> .foot-base:first-child) { padding-top: 0; }
 .foot > .foot-base:first-child { border-top: 0; }
+.doc-foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3) var(--s7); text-align: center; }
+.doc-foot nav { flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s5); font-size: var(--t-sm); }
