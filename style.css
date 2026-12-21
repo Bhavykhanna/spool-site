@@ -1,0 +1,206 @@
+/* Spool site. Colours = the app's Midnight theme (theme/AppColors.kt). One accent (amber) = "act here". */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  --bg: #0e0e11;
+  --surface: #18181d;
+  --raised: #232329;
+  --line: rgb(243 241 236 / 0.10);
+  --text: #f3f1ec;
+  --muted: #a09da6;
+  --accent: #f6b93b;
+  --on-accent: #1a1406;
+  --accent-soft: rgb(246 185 59 / 0.12);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --r-s: 10px; --r-m: 16px; --r-l: 24px; --r-pill: 999px;
+
+  --f-head: "Space Grotesk", system-ui, sans-serif;
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --t-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --t-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --d-press: 120ms;
+  --d-hover: 180ms;
+
+  --width: 72rem;
+  --gutter: clamp(20px, 5vw, 48px);
+  --top-h: 64px;
+}
+
+/* base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top-h) + var(--s4)); scrollbar-gutter: stable; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 var(--t-md)/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+h1, h2 { font-family: var(--f-head); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: var(--t-h1); }
+h2 { font-size: var(--t-h2); }
+p { text-wrap: pretty; margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+button { font: inherit; touch-action: manipulation; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--width)); margin-inline: auto; }
+.skip { position: absolute; left: var(--s4); top: -60px; background: var(--accent); color: var(--on-accent); padding: var(--s2) var(--s4); border-radius: var(--r-s); z-index: 20; }
+.skip:focus { top: var(--s2); }
+
+/* buttons + links */
+.btn, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s5);
+  border-radius: var(--r-pill); font-weight: 600; text-decoration: none; border: 0; cursor: pointer;
+  transition: transform var(--d-press) var(--ease-out), background-color var(--d-hover) ease, color var(--d-hover) ease;
+}
+.btn { background: var(--accent); color: var(--on-accent); }
+.btn-ghost { background: var(--raised); color: var(--text); }
+.btn:active, .btn-ghost:active { transform: scale(0.97); }
+.link { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #ffc95c; }
+  .btn-ghost:hover { background: #2e2e35; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .brand:hover .reel { transform: translate(42px, 66px) scale(0.85) rotate(340deg); }
+}
+
+/* header */
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top-row { height: var(--top-h); display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.brand { display: inline-flex; align-items: center; gap: var(--s2); text-decoration: none; font: 600 1.25rem var(--f-head); }
+.mark { width: 36px; height: 36px; background: var(--bg); border-radius: 10px; }
+.reel { transition: transform 900ms var(--ease-out); transform-box: view-box; }
+nav { display: flex; align-items: center; gap: var(--s5); font-size: var(--t-sm); }
+nav a { text-decoration: none; color: var(--muted); padding: var(--s2) 0; transition: color var(--d-hover) ease; }
+nav a:hover { color: var(--text); }
+nav .nav-cta { color: var(--on-accent); background: var(--accent); padding: var(--s2) var(--s4); border-radius: var(--r-pill); font-weight: 600; }
+nav .nav-cta:hover { color: var(--on-accent); background: #ffc95c; }
+@media (max-width: 560px) { nav a:not(.nav-cta) { display: none; } }
+
+/* the thread (decoration, behind everything) */
+body { position: relative; }
+/* runs down the empty side margin (x 1.5-9 % of the page), never across content; hidden when there is no margin */
+.thread {
+  position: absolute; left: 0; top: var(--top-h); width: 100%; height: calc(100% - var(--top-h)); z-index: 0;
+  pointer-events: none; overflow: visible;
+}
+@media (max-width: 1100px) { .thread { display: none; } }
+.thread path { fill: none; stroke: var(--accent); stroke-opacity: 0.35; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+
+/* hero */
+.hero {
+  min-height: calc(100svh - var(--top-h)); display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
+  gap: var(--s7); padding-block: var(--s7);
+}
+.hero-text { display: grid; gap: var(--s5); max-width: 36rem; }
+.lead { font-size: var(--t-lg); color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); margin-top: var(--s2); }
+.tagline { color: var(--muted); font-size: var(--t-sm); border-top: 1px solid var(--line); padding-top: var(--s4); margin-top: var(--s4); }
+
+/* phone frame: outer radius 44, bezel 10 -> screen radius 34 (inner = outer - bezel) */
+.phone {
+  margin: 0; justify-self: center; width: min(100%, 320px); padding: 10px; border-radius: 44px;
+  background: #050507; border: 1px solid #2a2a31; box-shadow: 0 30px 80px rgb(0 0 0 / 0.55);
+}
+.phone .screen { border-radius: 34px; width: 100%; aspect-ratio: 1080 / 2400; object-fit: cover; background: var(--surface); }
+
+/* mood */
+.mood { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8); align-items: start; padding-block: var(--s9); }
+.mood-text { display: grid; gap: var(--s4); align-content: start; }
+.mood-text p { color: var(--muted); }
+.mood-text h2 { margin-bottom: var(--s2); }
+
+.demo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--s5); display: grid; gap: var(--s4); }
+.demo-now { display: grid; gap: var(--s1); }
+.demo-label { font-size: 0.8125rem; color: var(--muted); }
+.demo-now strong { font: 600 1.5rem var(--f-head); }
+.demo-meta { color: var(--muted); font-size: var(--t-sm); }
+.demo-buttons { display: flex; gap: var(--s3); margin-top: var(--s3); }
+.demo-buttons > * { flex: 1; }
+.demo-mood { font-size: var(--t-sm); color: var(--muted); }
+.demo-mood b { color: var(--accent); font-weight: 600; }
+.demo-queue { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+.demo-queue li {
+  display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4);
+  background: var(--bg); border-radius: var(--r-s); font-size: var(--t-sm);
+}
+.demo-queue .kind { color: var(--muted); white-space: nowrap; }
+.demo-queue li.up { box-shadow: inset 3px 0 0 var(--accent); }
+.demo-queue li.down { opacity: 0.55; }
+.demo-reset { justify-self: start; background: none; border: 0; color: var(--muted); padding: var(--s2) 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.demo-reset:hover { color: var(--text); }
+
+/* the rest */
+.more { padding-block: var(--s8); }
+.more h2 { margin-bottom: var(--s7); }
+.more-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--s8); align-items: center; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
+.list li { color: var(--muted); padding-left: var(--s5); position: relative; }
+.list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.list b, .facts b { color: var(--text); font-weight: 600; }
+
+/* privacy */
+.privacy { padding-block: var(--s9); display: grid; gap: var(--s6); }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s5) var(--s7); color: var(--muted); max-width: 52rem; }
+
+/* faq */
+.faq { padding-block: var(--s8); display: grid; gap: var(--s6); }
+.faq dl { margin: 0; display: grid; gap: var(--s6); max-width: 44rem; }
+.faq dt { font-weight: 600; }
+.faq dd { margin: var(--s1) 0 0; color: var(--muted); }
+
+/* get */
+.get { padding-block: var(--s9); text-align: center; display: grid; justify-items: center; gap: var(--s4); }
+.get-mark { width: 88px; height: 88px; background: var(--surface); border-radius: 24px; }
+.get p { color: var(--muted); }
+
+.foot { border-top: 1px solid var(--line); padding-block: var(--s6); font-size: var(--t-sm); color: var(--muted); }
+.foot-row { display: flex; flex-wrap: wrap; gap: var(--s5); }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--text); }
+
+/* phones / narrow */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-block: var(--s6) var(--s8); gap: var(--s7); }
+  .hero-phone { width: min(78%, 300px); }
+  .mood, .more-grid { grid-template-columns: 1fr; gap: var(--s6); }
+  .more-grid .phone { width: min(70%, 280px); order: 2; }
+  .facts { grid-template-columns: 1fr; }
+  .mood, .privacy, .get { padding-block: var(--s8); }
+}
+
+/* ---------- motion layer (adds only; the page is complete without it) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* hero: the screenshot opens from a thin line, once, on load. Desktop with a mouse only. */
+  @media (hover: hover) and (pointer: fine) {
+    .hero-phone .screen { animation: open-shot 1100ms var(--ease-in-out) 200ms both; }
+    .hero-text > * { animation: rise 700ms var(--ease-out) both; }
+    .hero-text > :nth-child(2) { animation-delay: 80ms; }
+    .hero-text > :nth-child(3) { animation-delay: 160ms; }
+    .hero-text > :nth-child(4) { animation-delay: 240ms; }
+  }
+  /* the thread unwinds with the scroll */
+  @supports (animation-timeline: scroll()) {
+    @media (hover: hover) and (pointer: fine) {
+      .thread path { stroke-dasharray: 1; animation: unwind linear both; animation-timeline: scroll(root); }
+    }
+  }
+  /* queue rows slide into their new place (FLIP from main.js) */
+  .demo-queue li { transition: opacity 300ms ease, box-shadow 300ms ease; }
+}
+@keyframes open-shot { from { clip-path: inset(49.5% 0 49.5% 0 round 34px); } to { clip-path: inset(0 0 0 0 round 34px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes unwind { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

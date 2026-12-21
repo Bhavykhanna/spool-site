@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spool: music player for the songs on your phone</title>
+  <meta name="description" content="Spool plays the music files already on your Android phone, offline, with a shuffle that learns from your skips. No account, no ads, nothing sent anywhere.">
+  <link rel="canonical" href="https://spool.pages.dev/">
+  <meta name="theme-color" content="#0e0e11">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spool.pages.dev/">
+  <meta property="og:title" content="Spool: music player for the songs on your phone">
+  <meta property="og:description" content="Plays your own music files, offline, with a shuffle that learns from your skips.">
+  <meta property="og:image" content="https://spool.pages.dev/share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Spool's Now playing screen on an Android phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=1">
+  <script src="/main.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="Spool home">
+      <svg class="mark" viewBox="0 0 108 108" aria-hidden="true"><use href="#spool-mark"/></svg>
+      <span>Spool</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#mood">Mood match</a>
+      <a href="#privacy">Privacy</a>
+      <a class="nav-cta" href="#get">Get Spool</a>
+    </nav>
+  </div>
+</header>
+
+<!-- the thread: unwinds from the hero down the page as you scroll (desktop with a mouse; static elsewhere) -->
+<svg class="thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path pathLength="1" d="M6 0 C 6 60, 2 110, 3.5 200 S 9 330, 7 440 S 1.5 600, 4 720 S 8.5 880, 5 1000"/>
+</svg>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>A music player for the songs on your phone</h1>
+      <p class="lead">Spool plays the music files you already have, offline, with a shuffle that learns from your skips. Free for Android.</p>
+      <div class="actions">
+        <a class="btn" href="#get">Get Spool</a>
+        <a class="link" href="#mood">See how the shuffle learns</a>
+      </div>
+      <p class="tagline">Your music on a reel that keeps unwinding the next right song.</p>
+    </div>
+    <figure class="phone hero-phone">
+      <img class="screen" src="/img/now-playing.webp" width="720" height="1600" fetchpriority="high"
+           alt="Spool's Now playing screen: album art, song title, lyrics button and the play controls">
+    </figure>
+  </section>
+
+  <section id="mood" class="mood wrap">
+    <div class="mood-text">
+      <h2>A shuffle that learns what you're in the mood for</h2>
+      <p>Turn on Mood match and play on shuffle. Skip a song and Spool plays fewer like it. Let one play and it brings
+        more of that kind. It reads the tags in your files, your playlists, and how each song sounds, and all of it
+        happens on your phone.</p>
+      <p>Try it: skip or keep the song that's playing and watch the queue change.</p>
+    </div>
+
+    <div class="demo" aria-label="Mood match demo">
+      <div class="demo-now">
+        <span class="demo-label">Playing</span>
+        <strong id="demo-title">Invincible</strong>
+        <span id="demo-meta" class="demo-meta">DEAF KEV · Energetic</span>
+        <div class="demo-buttons">
+          <button type="button" class="btn-ghost" data-act="skip">Skip</button>
+          <button type="button" class="btn" data-act="keep">Keep</button>
+        </div>
+      </div>
+      <p class="demo-mood" aria-live="polite">Mood now: <b id="demo-mood">learning</b></p>
+      <ol id="demo-queue" class="demo-queue" aria-label="Up next"></ol>
+      <button type="button" class="demo-reset" data-act="reset">Start again</button>
+    </div>
+  </section>
+
+  <section class="more wrap" aria-labelledby="more-h">
+    <h2 id="more-h">The rest of what's in it</h2>
+    <div class="more-grid">
+      <figure class="phone">
+        <img class="screen" src="/img/library.webp" width="720" height="1600" loading="lazy"
+             alt="Spool's Library: songs, playlists and folders">
+      </figure>
+      <ul class="list">
+        <li><b>Synced lyrics</b> from your files and .lrc files, following the song as it plays.</li>
+        <li><b>Playlists and favourites</b>, with a backup file you can restore on a new phone.</li>
+        <li><b>Themes</b>, a cover-colour mode, and one you make from your own colours.</li>
+        <li><b>Equalizer</b> and smooth fades between songs.</li>
+        <li><b>Plays when your headphones or car connect</b>, if you turn it on.</li>
+        <li><b>A home-screen widget</b> for play, pause and next.</li>
+        <li><b>Find duplicates</b> and hide folders you never want to see, like voice notes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy wrap">
+    <h2>Your music stays on your phone</h2>
+    <ul class="facts">
+      <li><b>No account.</b> Open it and your songs are there.</li>
+      <li><b>No internet permission.</b> Spool cannot send anything anywhere.</li>
+      <li><b>No ads, no trackers.</b></li>
+      <li><b>Mood match learns on the phone.</b> Its notes stay there, and turning them off deletes them.</li>
+    </ul>
+    <p><a class="link" href="/privacy/">Read the privacy policy</a></p>
+  </section>
+
+  <section class="faq wrap" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <dl>
+      <div><dt>Does Spool need the internet?</dt>
+      <dd>No. It only plays files that are already on your phone, and it doesn't ask for internet access at all.</dd></div>
+      <div><dt>Which files does it play?</dt>
+      <dd>The common music files: MP3, FLAC, Opus, OGG, M4A/AAC and WAV.</dd></div>
+      <div><dt>Does it cost anything?</dt>
+      <dd>No. Spool is free.</dd></div>
+      <div><dt>Where are my playlists kept?</dt>
+      <dd>On your phone. Settings can save them to a backup file, so you can bring them to a new phone.</dd></div>
+    </dl>
+  </section>
+
+  <section id="get" class="get wrap">
+    <svg class="get-mark" viewBox="0 0 108 108" aria-hidden="true"><use href="#spool-mark"/></svg>
+    <h2>Spool is coming to Google Play</h2>
+    <p>It's in testing now. This page gets the store link the day it's live.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>© 2026 Spool</span>
+    <a href="/privacy/">Privacy policy</a>
+    <a href="mailto:support@talkwe.in">support@talkwe.in</a>
+  </div>
+</footer>
+
+<!-- Spool's icon (same drawing as the app's launcher icon) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spool-mark" viewBox="0 0 108 108">
+    <g transform="translate(22.39 21.32) scale(0.66)">
+      <g class="reel" transform="translate(42 66) scale(0.85) rotate(-20)">
+        <path d="M-17,-14 H17 Q13,0 17,14 H-17 Q-13,0 -17,-14 Z" fill="#f6b93b"/>
+        <path d="M-15,-6 L15,-10 M-15,2 L15,-2 M-15,10 L15,6" stroke="#0e0e11" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M-17.5,-21.5 H17.5 A3.5,3.5 0 0 1 21,-18 V-17.5 A3.5,3.5 0 0 1 17.5,-14 H-17.5 A3.5,3.5 0 0 1 -21,-17.5 V-18 A3.5,3.5 0 0 1 -17.5,-21.5 Z" fill="#f3f1ec"/>
+        <path d="M-17.5,14 H17.5 A3.5,3.5 0 0 1 21,17.5 V18 A3.5,3.5 0 0 1 17.5,21.5 H-17.5 A3.5,3.5 0 0 1 -21,18 V17.5 A3.5,3.5 0 0 1 -17.5,14 Z" fill="#f3f1ec"/>
+      </g>
+      <path d="M58,61 V9.75" stroke="#f3f1ec" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M58,9.75 C70.5,12.25 80.5,22.25 75.5,39.75" stroke="#f3f1ec" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+  </symbol>
+</svg>
+</body>
+</html>
