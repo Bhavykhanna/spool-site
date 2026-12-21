@@ -156,6 +156,9 @@ body { position: relative; }
 .privacy { padding-block: var(--s9); display: grid; gap: var(--s6); }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s5) var(--s7); color: var(--muted); max-width: 52rem; }
 
+.privacy .note { color: var(--muted); max-width: 44rem; }
+.privacy .note b { color: var(--text); font-weight: 600; }
+
 /* faq */
 .faq { padding-block: var(--s8); display: grid; gap: var(--s6); }
 .faq dl { margin: 0; display: grid; gap: var(--s6); max-width: 44rem; }
