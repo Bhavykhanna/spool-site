@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy policy: Spool</title>
-  <meta name="description" content="Spool's privacy policy: what the app reads on your phone, what it keeps there, and why nothing is sent anywhere.">
+  <meta name="description" content="Spool's privacy policy: what the app reads on your phone, what it keeps there, the anonymous Mood match notes it sends, and how to turn them off.">
   <link rel="canonical" href="https://spool.pages.dev/privacy/">
   <meta name="theme-color" content="#0e0e11">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=1">
-  <link rel="stylesheet" href="/doc.css?v=1">
+  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="stylesheet" href="/doc.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="/" aria-label="Spool home">
-      <img class="mark" src="/favicon.svg" width="36" height="36" alt="">
+      <img class="mark" src="/favicon.svg" width="48" height="48" alt="">
       <span>Spool</span>
     </a>
     <nav aria-label="Main">
       <a href="/#mood">Mood match</a>
-      <a href="/#privacy">Privacy</a>
+      <a href="/#privacy">Your data</a>
       <a class="nav-cta" href="/#get">Get Spool</a>
     </nav>
   </div>
@@ -30,63 +30,114 @@
 
 <main id="main" class="doc wrap">
   <h1>Privacy policy</h1>
-  <p class="meta">Effective 21 December 2026 · applies to the Spool app for Android (com.talkwe.spool)</p>
+  <p class="meta">Effective [EFFECTIVE DATE] · applies to the Spool app for Android (com.talkwe.spool)</p>
 
-  <p class="short"><b>In short:</b> Spool does not collect, send or share any data. It has no internet permission,
-    so it cannot. Everything it keeps stays on your phone.</p>
+  <div class="short">
+    <p><b>In short:</b></p>
+    <ul>
+      <li>Your music files, audio, contacts and location never leave your phone.</li>
+      <li>To make Mood match better, Spool sends anonymous notes about what it guessed and what you played or
+        skipped. They are tied to a random number, not to you. This is on unless you turn it off in Settings.</li>
+      <li>No account, no sign-up, no data sold. No ads today.</li>
+    </ul>
+  </div>
 
-  <h2>What Spool reads on your phone</h2>
+  <h2 id="who">Who we are</h2>
+  <p>Spool is made by [DEVELOPER NAME], an independent developer in India ("we", "us"). We decide what Spool does
+    with data and are responsible for it. Contact: <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a>.</p>
+
+  <h2 id="reads">What Spool reads on your phone (never sent)</h2>
   <ul>
-    <li><b>Your music files</b> (the "Music and audio" permission): to list and play them, and to read their tags
-      (title, artist, album, genre, mood, lyrics) and cover art.</li>
+    <li><b>Your music files</b> ("Music and audio" permission): to list and play them, and to read their tags (title,
+      artist, album, genre, mood, lyrics) and cover art.</li>
     <li><b>Lyrics files</b> (.lrc) next to your songs, to show synced lyrics.</li>
-    <li><b>How each song sounds</b>, if you turn on "Listen to songs for Mood match": Spool analyses the audio on the
-      phone with a built-in model to group songs that sound alike. The audio never leaves the phone.</li>
+    <li><b>How each song sounds</b>, if you let Mood match listen: Spool analyses the audio on the phone with a
+      built-in model to group songs that sound alike. The audio never leaves the phone.</li>
   </ul>
 
-  <h2>What Spool keeps, on your phone only</h2>
+  <h2 id="keeps">What Spool keeps on your phone</h2>
   <ul>
     <li>Your playlists, favourites, hidden folders and settings.</li>
-    <li>What you played and skipped, used to resume, to show your history and to let Mood match learn.</li>
+    <li>What you played and skipped, to resume, show your history and let Mood match learn.</li>
     <li>Mood tags you add yourself, and the sound groups described above.</li>
-    <li>The "Help improve Mood match" log: what Mood match guessed and what you then played or skipped. It is
-      on by default, it stays on your phone, and turning it off in Settings deletes it.</li>
+    <li>Mood match's own notes (the same notes described in the next section).</li>
   </ul>
-  <p>All of this lives in Spool's own storage on your phone. Uninstalling Spool or clearing its storage deletes it.
-    If you use "Back up playlists", Spool writes a file to the place you choose; that file is yours, and Spool does
-    nothing else with it.</p>
+  <p>This lives in Spool's own storage. Uninstalling Spool or clearing its storage deletes it. If you use "Back up
+    playlists", Spool writes a file to the place you choose; that file is yours. If you use Android's own backup to
+    your Google account, Android may include your Spool playlists and settings in it under Google's terms; Mood
+    match's notes are left out of that backup.</p>
 
-  <h2>What Spool sends or shares</h2>
-  <p>Nothing. This version of Spool does not ask for internet access, has no account, and contains no analytics,
-    crash reporting or tracking of any kind. No data is sold or shared with anyone.</p>
-
-  <h2>Other permissions and why</h2>
+  <h2 id="sends">What Spool sends: anonymous Mood match notes</h2>
+  <p>Mood match is still learning how people pick music, so Spool sends us short notes to help make it better for
+    everyone. <b>This is on by default. You can turn it off at any time</b> in Settings, under "Help improve Mood
+    match"; turning it off stops sending at once and deletes the notes still on your phone.</p>
+  <p>A note contains:</p>
   <ul>
+    <li>a random ID made on your phone when Spool is installed (not your name, email, phone number, Google account,
+      advertising ID or device ID);</li>
+    <li>for each Mood match session: what Mood match guessed would fit next and how sure it was, and whether each
+      song was played through, skipped (and after how long) or picked by hand;</li>
+    <li>the details Mood match used for those songs: their tags (like genre, mood and artist) and their sound groups;</li>
+    <li>the Spool version, the Android version and the time.</li>
+  </ul>
+  <p>Notes never contain your music files or any audio, your contacts, your location, your file or folder names,
+    or anything typed into Spool.</p>
+  <p><b>Why:</b> only to study and improve Mood match and Spool's shuffle. We never sell the notes, never use them
+    for ads, and never try to find out who you are from them. <b>Legal basis</b> (for people in the EU/UK): our
+    legitimate interest in improving the app, balanced by the anonymous ID and the off switch; you can object at
+    any time by turning it off.</p>
+  <p><b>Where it goes:</b> to our own server, run on Cloudflare (Cloudflare, Inc. processes it for us as a hosting
+    provider), which may store it outside your country.</p>
+  <p><b>How long:</b> at most [RETENTION, e.g. 24 months] from when it was sent, then deleted. Results we keep
+    after that are summaries that cannot be traced back to any one phone.</p>
+  <p><b>Deleting what was already sent:</b> Settings shows your random ID. Email it to
+    <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a> and we delete every note with that ID
+    within 30 days. Without that ID we have no way to tell which notes are yours.</p>
+
+  <h2 id="ads">Ads</h2>
+  <p>Spool shows no ads today. A later version may show a few light ads in its lists to help cover costs. Before
+    that version is released, this policy will be updated to name the ad provider, what it collects, and the
+    choices you have.</p>
+
+  <h2 id="permissions">Permissions and why</h2>
+  <ul>
+    <li><b>Music and audio:</b> to find and play your music files.</li>
+    <li><b>Internet:</b> only to send the Mood match notes above.</li>
     <li><b>Notifications:</b> the playback notification with play, pause and next.</li>
     <li><b>Run in the background (media playback):</b> so music keeps playing when the screen is off.</li>
     <li><b>Nearby devices (Bluetooth connect):</b> only for "Play when headphones or car connect", which is off
       until you turn it on. Spool only notices that an audio device connected; it does not scan for or store devices.</li>
   </ul>
 
-  <h2>Children</h2>
-  <p>Spool is a general music player and is not directed at children. It collects no personal information from
-    anyone, children included.</p>
+  <h2 id="rights">Your choices and rights</h2>
+  <ul>
+    <li>Turn the Mood match notes off in Settings at any time.</li>
+    <li>Ask us what we hold for your random ID, or ask us to delete it: email support@talkwe.in. We answer within
+      30 days.</li>
+    <li>Depending on where you live (for example under India's Digital Personal Data Protection Act or the EU/UK
+      GDPR), you may also have the right to correct data, to complain to your data protection authority, or to
+      name someone to act for you.</li>
+  </ul>
 
-  <h2>Changes</h2>
-  <p>If this policy changes, the new version will be posted on this page with a new effective date. A later version
-    of Spool may show ads to help cover costs; if it does, or needs internet access for anything else, this policy
-    will say exactly what is used and by whom before that version is released.</p>
+  <h2 id="children">Children</h2>
+  <p>Spool is a general music player and is not made for children. If you are under 18, please ask a parent or
+    guardian before using Spool, and turn off "Help improve Mood match". If you are a parent and think your child's
+    notes were sent, email us their random ID and we will delete them.</p>
 
-  <h2>Contact</h2>
-  <p>Questions about privacy in Spool: <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a></p>
+  <h2 id="security">Security</h2>
+  <p>Notes are sent over an encrypted connection (HTTPS) and stored with access limited to us. No system is
+    perfectly secure, which is one more reason the notes carry no name or account.</p>
+
+  <h2 id="changes">Changes</h2>
+  <p>If this policy changes, the new version will be posted here with a new effective date. If a change affects what
+    Spool sends, the app will tell you before it applies.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>[DEVELOPER NAME], India · <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a></p>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
-    <span>© 2026 Spool</span>
-    <a href="/">Home</a>
-    <a href="mailto:support@talkwe.in">support@talkwe.in</a>
-  </div>
+  <div class="wrap foot-base">© 2026 Spool · <a href="/">Home</a> · <a href="/terms/">Terms of use</a></div>
 </footer>
 </body>
 </html>

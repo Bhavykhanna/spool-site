@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Spool: music player for the songs on your phone</title>
-  <meta name="description" content="Spool plays the music files already on your Android phone, offline, with a shuffle that learns from your skips. No account, and nothing sent anywhere.">
+  <meta name="description" content="Spool plays the music files already on your Android phone, offline, with a shuffle that learns from your skips. No account, no sign-up.">
   <link rel="canonical" href="https://spool.pages.dev/">
   <meta name="theme-color" content="#0e0e11">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -18,8 +18,8 @@
   <meta property="og:image:alt" content="Spool's Now playing screen on an Android phone">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=1">
-  <script src="/main.js?v=1" defer></script>
+  <link rel="stylesheet" href="/style.css?v=2">
+  <script src="/main.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,31 +40,38 @@
 
 <!-- the thread: unwinds from the hero down the page as you scroll (desktop with a mouse; static elsewhere) -->
 <svg class="thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
-  <path pathLength="1" d="M6 0 C 6 60, 2 110, 3.5 200 S 9 330, 7 440 S 1.5 600, 4 720 S 8.5 880, 5 1000"/>
+  <path pathLength="1" d="M3.5 0 C 3.5 60, 1.5 110, 2.2 200 S 5 330, 4 440 S 1.2 600, 2.6 720 S 5 880, 3 1000"/>
 </svg>
 
 <main id="main">
   <section class="hero wrap">
     <div class="hero-text">
       <h1>A music player for the songs on your phone</h1>
-      <p class="lead">Spool plays the music files you already have, offline, with a shuffle that learns from your skips. Free for Android.</p>
+      <p class="lead">Spool plays the music files you already have, offline, with a shuffle that learns from your skips.</p>
       <div class="actions">
-        <a class="btn" href="#get">Get Spool</a>
+        <a class="btn btn-lg" href="#get">Get Spool</a>
         <a class="link" href="#mood">See how the shuffle learns</a>
       </div>
-      <p class="tagline">Your music on a reel that keeps unwinding the next right song.</p>
+      <p class="facts-line">Free · Android 10 and up · No account</p>
     </div>
-    <figure class="phone hero-phone">
-      <img class="screen" src="/img/now-playing.webp" width="720" height="1600" fetchpriority="high"
-           alt="Spool's Now playing screen: album art, song title, lyrics button and the play controls">
-    </figure>
+    <div class="hero-stage">
+      <figure class="phone phone-back">
+        <img class="screen" src="/img/library.webp" width="720" height="1600" fetchpriority="high"
+             alt="Spool's Library showing a folder of six songs">
+      </figure>
+      <figure class="phone phone-front">
+        <img class="screen" src="/img/now-playing.webp" width="720" height="1600" fetchpriority="high"
+             alt="Spool's Now playing screen: album art, song title and the play controls">
+      </figure>
+      <p class="stage-tag">Your music on a reel that keeps unwinding the next right song.</p>
+    </div>
   </section>
 
   <section id="mood" class="mood wrap">
     <div class="mood-text">
       <h2>A shuffle that learns what you're in the mood for</h2>
       <p>Turn on Mood match and play on shuffle. Skip a song and Spool plays fewer like it. Let one play and it brings
-        more of that kind. It reads the tags in your files, your playlists, and how each song sounds, and all of it
+        more of that kind. It reads the tags in your files, your playlists, and how each song sounds, and the learning
         happens on your phone.</p>
       <p>Try it: skip or keep the song that's playing and watch the queue change.</p>
     </div>
@@ -108,8 +115,10 @@
     <h2>Your music stays on your phone</h2>
     <ul class="facts">
       <li><b>No account.</b> Open it and your songs are there.</li>
-      <li><b>No internet permission.</b> Spool cannot send anything anywhere.</li>
-      <li><b>Mood match learns on the phone.</b> Its notes stay there, and turning them off deletes them.</li>
+      <li><b>Your files never leave the phone.</b> No songs, no audio, no contacts, no location.</li>
+      <li><b>Mood match learns on the phone</b> from what you play and skip.</li>
+      <li><b>It helps us make Mood match better.</b> Spool sends anonymous notes of what it guessed and what you
+        played or skipped, tied to a random number, never to you. One switch in Settings turns this off.</li>
     </ul>
     <p class="note"><b>On staying free:</b> no ads today. Later Spool may show a few light ads in its lists to help
       cover costs, never ones that stop your music or cover the screen, and the privacy policy will say so first.</p>
@@ -120,7 +129,8 @@
     <h2 id="faq-h">Questions</h2>
     <dl>
       <div><dt>Does Spool need the internet?</dt>
-      <dd>No. It only plays files that are already on your phone, and it doesn't ask for internet access at all.</dd></div>
+      <dd>Not to play music: everything plays offline. It uses the internet only to send the anonymous Mood match
+        notes, which you can turn off in Settings.</dd></div>
       <div><dt>Which files does it play?</dt>
       <dd>The common music files: MP3, FLAC, Opus, OGG, M4A/AAC and WAV.</dd></div>
       <div><dt>Does it cost anything?</dt>
@@ -139,11 +149,28 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
-    <span>© 2026 Spool</span>
-    <a href="/privacy/">Privacy policy</a>
-    <a href="mailto:support@talkwe.in">support@talkwe.in</a>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="/" aria-label="Spool home">
+        <svg class="mark" viewBox="0 0 108 108" aria-hidden="true"><use href="#spool-mark"/></svg>
+        <span>Spool</span>
+      </a>
+      <p>A music player for the songs on your phone.</p>
+    </div>
+    <nav class="foot-col" aria-label="Spool">
+      <h2>Spool</h2>
+      <a href="/#mood">Mood match</a>
+      <a href="/#privacy">Your data</a>
+      <a href="/#get">Get Spool</a>
+    </nav>
+    <nav class="foot-col" aria-label="Legal">
+      <h2>Legal</h2>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/terms/">Terms of use</a>
+      <a href="mailto:support@talkwe.in">support@talkwe.in</a>
+    </nav>
   </div>
+  <div class="wrap foot-base">© 2026 Spool</div>
 </footer>
 
 <!-- Spool's icon (same drawing as the app's launcher icon) -->
