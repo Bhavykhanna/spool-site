@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0e0e11">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="stylesheet" href="/style.css?v=3">
   <link rel="stylesheet" href="/doc.css?v=2">
 </head>
 <body>
@@ -37,7 +37,10 @@
     <ul>
       <li>Your music files, audio, contacts and location never leave your phone.</li>
       <li>To make Mood match better, Spool sends anonymous notes about what it guessed and what you played or
-        skipped. They are tied to a random number, not to you. This is on unless you turn it off in Settings.</li>
+        skipped. They carry only a random ID that Spool makes on your phone, never your name or account. This is on
+        unless you turn it off in Settings, and Settings can delete what was already sent.</li>
+      <li>Spool also sends crash reports and basic usage statistics (through Google Firebase), so we can fix
+        problems. They never include your music or files.</li>
       <li>No account, no sign-up, no data sold. No ads today.</li>
     </ul>
   </div>
@@ -86,13 +89,31 @@
     for ads, and never try to find out who you are from them. <b>Legal basis</b> (for people in the EU/UK): our
     legitimate interest in improving the app, balanced by the anonymous ID and the off switch; you can object at
     any time by turning it off.</p>
-  <p><b>Where it goes:</b> to our own server, run on Cloudflare (Cloudflare, Inc. processes it for us as a hosting
-    provider), which may store it outside your country.</p>
+  <p><b>Where it goes:</b> to our database on Google Firebase (Cloud Firestore, run by Google LLC for us), stored
+    in the United States.</p>
   <p><b>How long:</b> at most 24 months from when it was sent, then deleted. Results we keep
     after that are summaries that cannot be traced back to any one phone.</p>
-  <p><b>Deleting what was already sent:</b> Settings shows your random ID. Email it to
-    <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a> and we delete every note with that ID
-    within 30 days. Without that ID we have no way to tell which notes are yours.</p>
+  <p><b>Deleting what was already sent:</b> in Settings, "Delete my sent notes" removes them straight away and
+    leaves us a request to clear anything left within 30 days. Settings also shows your random ID: if you can't use
+    the app, email it to <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a> and we delete every
+    note with that ID within 30 days. Without that ID we have no way to tell which notes are yours, because they
+    carry nothing else about you. More: <a class="link" href="/delete/">Delete your data</a>.</p>
+
+  <h2 id="firebase">Crash reports, usage statistics and update checks</h2>
+  <p>So we can find and fix problems, Spool uses Google Firebase:</p>
+  <ul>
+    <li><b>Crash reports</b> (Firebase Crashlytics): when Spool crashes or hits an error, a report with what went
+      wrong in the code, the phone model, Android version, Spool version and a Firebase installation ID. Kept 90 days.</li>
+    <li><b>Usage statistics</b> (Google Analytics for Firebase): which parts of Spool are used and how often (for
+      example "a Mood match session started"), with the phone model, Android version, Spool version, an app-instance
+      ID and a rough country worked out from the connection. Never song names, file names or what you listen to.
+      Spool does not collect the advertising ID and turns ad personalisation off. Kept 2 months.</li>
+    <li><b>Update checks</b> (Firebase Remote Config): Spool asks which version is current, so it can tell you when an
+      update is needed. This sends the Firebase installation ID and Spool's version.</li>
+  </ul>
+  <p>Google processes this for us under its Firebase terms and may store it outside your country, mostly in the
+    United States. These are needed to keep Spool working and are always on; they are not tied to your name or any
+    account. Uninstalling Spool stops them.</p>
 
   <h2 id="ads">Ads</h2>
   <p>Spool shows no ads today. A later version may show a few light ads in its lists to help cover costs. Before
@@ -102,7 +123,8 @@
   <h2 id="permissions">Permissions and why</h2>
   <ul>
     <li><b>Music and audio:</b> to find and play your music files.</li>
-    <li><b>Internet:</b> only to send the Mood match notes above.</li>
+    <li><b>Internet:</b> to send the Mood match notes, crash reports and usage statistics above, and to check
+      for updates. Playing music never needs it.</li>
     <li><b>Notifications:</b> the playback notification with play, pause and next.</li>
     <li><b>Run in the background (media playback):</b> so music keeps playing when the screen is off.</li>
     <li><b>Nearby devices (Bluetooth connect):</b> only for "Play when headphones or car connect", which is off
@@ -112,8 +134,8 @@
   <h2 id="rights">Your choices and rights</h2>
   <ul>
     <li>Turn the Mood match notes off in Settings at any time.</li>
-    <li>Ask us what we hold for your random ID, or ask us to delete it: email support@talkwe.in. We answer within
-      30 days.</li>
+    <li>Delete your Mood match notes from Settings, or ask us what we hold for your random ID, or ask us to
+      delete it: email support@talkwe.in. We answer within 30 days. There is no account to delete.</li>
     <li>Depending on where you live (for example under India's Digital Personal Data Protection Act or the EU/UK
       GDPR), you may also have the right to correct data, to complain to your data protection authority, or to
       name someone to act for you.</li>

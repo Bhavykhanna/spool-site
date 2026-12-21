@@ -32,7 +32,7 @@
   --d-press: 120ms;
   --d-hover: 180ms;
 
-  --width: 76rem;
+  --width: 80rem;
   --gutter: clamp(20px, 5vw, 56px);
   --top-h: 76px;
   --section: clamp(80px, 9vw, 136px);
@@ -89,7 +89,7 @@ nav a { text-decoration: none; color: var(--muted); padding: var(--s2) 0; transi
 nav a:hover { color: var(--text); }
 nav .nav-cta { color: var(--on-accent); background: var(--accent); padding: 0 var(--s5); min-height: 44px; display: inline-flex; align-items: center; border-radius: var(--r-pill); font-weight: 600; }
 nav .nav-cta:hover { color: var(--on-accent); background: #ffc95c; }
-@media (max-width: 640px) { nav a:not(.nav-cta) { display: none; } .mark { width: 40px; height: 40px; } .brand { font-size: 1.3rem; } :root { --top-h: 64px; } }
+@media (max-width: 640px) { .top nav a:not(.nav-cta) { display: none; } .mark { width: 40px; height: 40px; } .brand { font-size: 1.3rem; } :root { --top-h: 64px; } }
 
 /* the thread (decoration, behind everything) */
 body { position: relative; }
@@ -111,21 +111,25 @@ body { position: relative; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); margin-top: var(--s3); }
 .btn-lg { min-height: 56px; padding: 0 var(--s6); font-size: 1.0625rem; }
 .facts-line { color: var(--muted); font-size: var(--t-sm); margin-top: var(--s3); }
-.hero-stage { position: relative; display: grid; justify-items: center; padding-block: var(--s6); }
-.hero-stage .phone { width: min(100%, 330px); }
-.phone-back { position: absolute; top: var(--s6); left: 50%; transform: translateX(-92%) rotate(-7deg) scale(0.86); opacity: 0.55; }
-.phone-front { position: relative; transform: translateX(18%); }
-.stage-tag {
-  margin-top: var(--s6); justify-self: end; max-width: 16rem; font-size: var(--t-sm); color: var(--muted);
-  border-left: 2px solid var(--accent); padding-left: var(--s3);
+/* two real screens: Library behind (lower, a little smaller), Now playing in front; both fully readable.
+   Sized by the window's HEIGHT too, so the pair always fits above the fold on short windows. */
+.hero-stage {
+  --pw: clamp(190px, min(22vw, calc((100svh - var(--top-h) - 110px) / 2.25)), 320px);
+  position: relative; display: grid; justify-items: center; padding-block: var(--s5);
 }
+.hero-stage .phone { width: var(--pw); }
+/* Library tilted behind, Now playing in front (his pick: "keep phones tilted like before") */
+.phone-back { position: absolute; top: calc(var(--s5) + var(--pw) * 0.06); left: 50%;
+  transform: translateX(-92%) rotate(-7deg) scale(0.88); opacity: 0.6; }
+.phone-front { position: relative; z-index: 1; transform: translateX(20%); }
 
-/* phone frame: outer radius 44, bezel 10 -> screen radius 34 (inner = outer - bezel) */
+/* phone frame: screen radius scales with the phone (5.5% of its width) so the status-bar time is never cut; outer = inner + bezel */
 .phone {
-  margin: 0; justify-self: center; width: min(100%, 320px); padding: 10px; border-radius: 44px;
+  --r: calc(var(--pw, 320px) * 0.055);
+  margin: 0; justify-self: center; width: min(100%, 320px); padding: 7px; border-radius: calc(var(--r) + 7px);
   background: #050507; border: 1px solid #2a2a31; box-shadow: 0 30px 80px rgb(0 0 0 / 0.55);
 }
-.phone .screen { border-radius: 34px; width: 100%; aspect-ratio: 1080 / 2400; object-fit: cover; background: var(--surface); }
+.phone .screen { border-radius: var(--r); width: 100%; aspect-ratio: 1080 / 2400; object-fit: cover; background: var(--surface); }
 
 /* mood */
 .mood { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8); align-items: start; padding-block: var(--section); border-top: 1px solid var(--line); }
@@ -156,7 +160,7 @@ body { position: relative; }
 /* the rest */
 .more { padding-block: var(--section); border-top: 1px solid var(--line); }
 .more h2 { margin-bottom: var(--s7); }
-.more-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--s8); align-items: center; }
+.more-grid .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s5) var(--s8); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
 .list li { color: var(--muted); padding-left: var(--s5); position: relative; }
 .list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -194,12 +198,10 @@ body { position: relative; }
 /* phones / narrow */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-block: var(--s6) var(--s7); gap: var(--s6); }
-  .hero-stage .phone { width: min(64%, 280px); }
-  .stage-tag { justify-self: start; }
+  .hero-stage { --pw: min(44vw, 230px); }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
-  .mood, .more-grid { grid-template-columns: 1fr; gap: var(--s6); }
-  .more-grid .phone { width: min(70%, 280px); order: 2; }
+  .mood { grid-template-columns: 1fr; gap: var(--s6); }
   .facts { grid-template-columns: 1fr; }
 }
 
@@ -223,7 +225,7 @@ body { position: relative; }
   /* queue rows slide into their new place (FLIP from main.js) */
   .demo-queue li { transition: opacity 300ms ease, box-shadow 300ms ease; }
 }
-@keyframes open-shot { from { clip-path: inset(49.5% 0 49.5% 0 round 34px); } to { clip-path: inset(0 0 0 0 round 34px); } }
-@keyframes fan-in { from { opacity: 0; transform: translateX(-50%) rotate(0deg) scale(0.86); } }
+@keyframes open-shot { from { clip-path: inset(49.5% 0 49.5% 0 round var(--r)); } to { clip-path: inset(0 0 0 0 round var(--r)); } }
+@keyframes fan-in { from { opacity: 0; transform: translateX(-50%) rotate(0deg) scale(0.88); } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes unwind { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

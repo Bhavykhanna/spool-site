@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Spool's Now playing screen on an Android phone">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="stylesheet" href="/style.css?v=3">
   <script src="/main.js?v=2" defer></script>
 </head>
 <body>
@@ -37,11 +37,6 @@
     </nav>
   </div>
 </header>
-
-<!-- the thread: unwinds from the hero down the page as you scroll (desktop with a mouse; static elsewhere) -->
-<svg class="thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
-  <path pathLength="1" d="M3.5 0 C 3.5 60, 1.5 110, 2.2 200 S 5 330, 4 440 S 1.2 600, 2.6 720 S 5 880, 3 1000"/>
-</svg>
 
 <main id="main">
   <section class="hero wrap">
@@ -63,7 +58,6 @@
         <img class="screen" src="/img/now-playing.webp" width="720" height="1600" fetchpriority="high"
              alt="Spool's Now playing screen: album art, song title and the play controls">
       </figure>
-      <p class="stage-tag">Your music on a reel that keeps unwinding the next right song.</p>
     </div>
   </section>
 
@@ -95,10 +89,6 @@
   <section class="more wrap" aria-labelledby="more-h">
     <h2 id="more-h">The rest of what's in it</h2>
     <div class="more-grid">
-      <figure class="phone">
-        <img class="screen" src="/img/library.webp" width="720" height="1600" loading="lazy"
-             alt="Spool's Library: songs, playlists and folders">
-      </figure>
       <ul class="list">
         <li><b>Synced lyrics</b> from your files and .lrc files, following the song as it plays.</li>
         <li><b>Playlists and favourites</b>, with a backup file you can restore on a new phone.</li>
@@ -118,7 +108,10 @@
       <li><b>Your files never leave the phone.</b> No songs, no audio, no contacts, no location.</li>
       <li><b>Mood match learns on the phone</b> from what you play and skip.</li>
       <li><b>It helps us make Mood match better.</b> Spool sends anonymous notes of what it guessed and what you
-        played or skipped, tied to a random number, never to you. One switch in Settings turns this off.</li>
+        played or skipped. They carry only a random ID Spool makes on your phone, never your name. One switch in
+        Settings turns this off, and Settings can delete what was already sent.</li>
+      <li><b>Crash reports and basic usage stats</b> go to Google Firebase so we can fix problems. Never your music or
+        file names.</li>
     </ul>
     <p class="note"><b>On staying free:</b> no ads today. Later Spool may show a few light ads in its lists to help
       cover costs, never ones that stop your music or cover the screen, and the privacy policy will say so first.</p>
@@ -129,8 +122,12 @@
     <h2 id="faq-h">Questions</h2>
     <dl>
       <div><dt>Does Spool need the internet?</dt>
-      <dd>Not to play music: everything plays offline. It uses the internet only to send the anonymous Mood match
-        notes, which you can turn off in Settings.</dd></div>
+      <dd>Not to play music: everything plays offline. It uses the internet for the anonymous Mood match notes
+        (you can turn them off), crash reports, basic usage stats and update checks.</dd></div>
+      <div><dt>How do I delete my data?</dt>
+      <dd>There's no account. Your music, playlists and history live only on your phone: uninstalling Spool or
+        clearing its storage deletes them. To delete the Mood match notes already sent, use "Delete my sent notes" in
+        Settings. <a class="link" href="/delete/">More</a></dd></div>
       <div><dt>Which files does it play?</dt>
       <dd>The common music files: MP3, FLAC, Opus, OGG, M4A/AAC and WAV.</dd></div>
       <div><dt>Does it cost anything?</dt>
@@ -155,7 +152,7 @@
         <svg class="mark" viewBox="0 0 108 108" aria-hidden="true"><use href="#spool-mark"/></svg>
         <span>Spool</span>
       </a>
-      <p>A music player for the songs on your phone.</p>
+      <p>Your music on a reel that keeps unwinding the next right song.</p>
     </div>
     <nav class="foot-col" aria-label="Spool">
       <h2>Spool</h2>
@@ -167,6 +164,7 @@
       <h2>Legal</h2>
       <a href="/privacy/">Privacy policy</a>
       <a href="/terms/">Terms of use</a>
+      <a href="/delete/">Delete your data</a>
       <a href="mailto:support@talkwe.in">support@talkwe.in</a>
     </nav>
   </div>
