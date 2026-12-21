@@ -93,8 +93,10 @@
     in the United States.</p>
   <p><b>How long:</b> at most 24 months from when it was sent, then deleted. Results we keep
     after that are summaries that cannot be traced back to any one phone.</p>
-  <p><b>Deleting what was already sent:</b> in Settings, "Delete my sent notes" removes them straight away and
-    leaves us a request to clear anything left within 30 days. Settings also shows your random ID: if you can't use
+  <p><b>Deleting what was already sent:</b> in Settings, "Delete my sent notes" deletes every note this phone sent,
+    usually within a few minutes. Before deleting, we add those notes to anonymous totals (counts only, such as how
+    many songs were played through or skipped and how well Mood match guessed); the totals contain no ID, no song and
+    nothing that leads back to you. Settings also shows your random ID: if you can't use
     the app, email it to <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a> and we delete every
     note with that ID within 30 days. Without that ID we have no way to tell which notes are yours, because they
     carry nothing else about you. More: <a class="link" href="/delete/">Delete your data</a>.</p>
@@ -111,6 +113,10 @@
     <li><b>Update checks</b> (Firebase Remote Config): Spool asks which version is current, so it can tell you when an
       update is needed. This sends the Firebase installation ID and Spool's version.</li>
   </ul>
+  <p>To keep these services for the real app only, Spool also uses <b>Firebase Authentication</b> (anonymous
+    sign-in: a random user ID for this install, no email, name or phone number; it lets only your phone add to or
+    change its own notes) and <b>Firebase App Check</b> with Google Play Integrity (it checks that requests come from
+    a genuine copy of Spool on a real device).</p>
   <p>Google processes this for us under its Firebase terms and may store it outside your country, mostly in the
     United States. These are needed to keep Spool working and are always on; they are not tied to your name or any
     account. Uninstalling Spool stops them.</p>
