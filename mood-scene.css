@@ -1,0 +1,185 @@
+/* Mood match scene (mood-scene.js). Moves only transform / opacity; loops pause off-screen (.ms-off). */
+.mood.ms {
+  min-height: 100svh; align-content: center; overflow-x: clip;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: var(--s6) var(--s8);
+  grid-template-areas: "text stage" "learn stage" "learn queue";
+}
+.ms-text { grid-area: text; display: grid; gap: var(--s4); align-content: start; }
+.ms-text p { color: var(--muted); max-width: 34rem; }
+.ms-text h2 { margin-bottom: var(--s2); }
+.ms-note { font-size: var(--t-sm); }
+
+/* stage: chip, now playing card, the three buttons */
+.ms-stage {
+  grid-area: stage; position: relative; display: grid; gap: var(--s4); align-self: start; overflow-x: clip;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--s5);
+}
+.ms-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 32px; }
+.ms-chip {
+  display: inline-flex; align-items: center; gap: var(--s2); padding: 4px 12px; border-radius: var(--r-pill);
+  background: var(--accent-soft); color: var(--accent); font-size: 0.8125rem; font-weight: 600;
+}
+.ms-chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: ms-blink 1.6s ease-in-out infinite; }
+.ms-user .ms-chip { background: var(--raised); color: var(--text); }
+.ms-user .ms-chip i { animation: none; background: var(--accent); }
+.ms-ctl { display: inline-flex; gap: var(--s4); }
+.ms-link {
+  background: none; border: 0; color: var(--muted); padding: var(--s2) 0; min-height: 40px; cursor: pointer;
+  font-size: var(--t-sm); text-decoration: underline; text-underline-offset: 4px;
+}
+.ms-link:hover { color: var(--text); }
+.ms-link#ms-again { color: var(--accent); font-weight: 600; }
+
+.ms-card {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+  gap: var(--s5); padding: var(--s4); background: var(--raised); border-radius: var(--r-m);
+}
+/* amber glow on keep: a layer that only fades */
+.ms-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 1px var(--accent), 0 0 44px rgb(246 185 59 / 0.32);
+  transition: opacity 260ms ease;
+}
+.ms-glow .ms-card::before { opacity: 1; }
+
+/* the spool (Spool's icon): the striped tape rolls across the drum while playing; the drum thins as songs play */
+.ms-rec { --rs: clamp(104px, 11vw, 176px); position: relative; width: var(--rs); height: var(--rs); flex: none; }
+.ms-spool { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.45)); }
+.ms-drum { transform-box: view-box; transform-origin: 0 0; transition: transform 700ms var(--ease-out); }
+.ms-ring { position: absolute; inset: 6%; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+
+.ms-info { position: relative; display: grid; gap: 2px; min-width: 0; align-content: center; min-height: 100%; }
+.ms-label { font-size: 0.8125rem; color: var(--muted); }
+.ms-title { font: 600 clamp(1.2rem, 1rem + 0.8vw, 1.6rem)/1.2 var(--f-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-artist { color: var(--muted); font-size: var(--t-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s2); }
+.ms-tags b { font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: var(--r-pill); background: var(--bg); color: var(--muted); white-space: nowrap; }
+.ms-tags b:first-child { background: var(--accent-soft); color: var(--accent); }
+
+/* waveform: each bar its own speed (set by JS); keep = taller, skip = still */
+.ms-wave {
+  display: flex; align-items: flex-end; gap: 3px; height: 30px; margin-top: var(--s3);
+  transform-origin: bottom; transition: transform 300ms var(--ease-out), opacity 200ms ease;
+}
+.ms-wave i {
+  flex: 1 1 0; max-width: 5px; height: 100%; border-radius: 2px; background: var(--accent); opacity: 0.85;
+  transform-origin: bottom; transform: scaleY(0.3);
+  animation: ms-eq var(--t, 0.6s) ease-in-out var(--d, 0s) infinite alternate;
+}
+.ms-glow .ms-wave { transform: scaleY(1.45); }
+.ms-hush .ms-wave { opacity: 0.35; }
+.ms-hush .ms-wave i, .ms-off .ms-wave i, .ms-off .ms-chip i { animation-play-state: paused; }
+
+.ms-found {
+  position: absolute; inset: -4px; display: grid; place-content: center; text-align: center; gap: 2px;
+  background: var(--raised); border-radius: var(--r-s); opacity: 0; pointer-events: none; visibility: hidden;
+}
+.ms-found.on { opacity: 1; visibility: visible; }
+.ms-found span { font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.ms-found b { font: 600 clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem)/1.05 var(--f-head); color: var(--accent); }
+
+.ms-buttons { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: var(--s2); }
+.ms-buttons [data-act="skip-early"] { order: 1; } .ms-buttons [data-act="keep"] { order: 2; } .ms-buttons [data-act="skip-late"] { order: 3; }
+.ms-buttons > * { min-height: 48px; padding-inline: var(--s3); font-size: 0.9375rem; }
+.ms-buttons .ms-press { transform: scale(0.96); }
+
+/* ghost finger (auto demo only) */
+.ms-finger {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 3; pointer-events: none;
+  background: radial-gradient(circle, rgb(243 241 236 / 0.7) 0 22%, rgb(243 241 236 / 0.22) 23% 58%, transparent 60%);
+  box-shadow: 0 0 0 1.5px rgb(243 241 236 / 0.55); opacity: 0; transition: opacity 320ms ease;
+}
+.ms-finger.on { opacity: 1; }
+.ms-finger i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
+
+/* what it has learned */
+.ms-learn {
+  grid-area: learn; display: grid; gap: var(--s3); align-self: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--s5);
+}
+.ms-mood { font-size: var(--t-md); color: var(--muted); }
+.ms-mood b { display: inline-block; color: var(--accent); font: 600 1.35rem var(--f-head); transform-origin: left center; }
+.ms-why { font-size: var(--t-sm); color: var(--text); min-height: 3.2em; }
+.ms-bars { display: grid; gap: 10px; }
+.ms-row { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: var(--s3); font-size: 0.8125rem; color: var(--muted); transition: color 300ms ease; }
+.ms-row.hot { color: var(--text); }
+.ms-track { position: relative; height: 8px; border-radius: 4px; background: rgb(255 255 255 / 0.06); }
+.ms-track::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: rgb(255 255 255 / 0.22); }
+.ms-fill {
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 50%; border-radius: 4px; background: var(--accent);
+  transform-origin: left center; transform: scaleX(0); transition: transform 560ms var(--ease-out);
+}
+.ms-fill.neg { background: #8a8790; }
+.ms-key { display: flex; justify-content: space-between; margin-left: calc(5.5rem + var(--s3)); font-size: 0.75rem; color: var(--muted); opacity: 0.8; }
+
+/* up next */
+.ms-queue { grid-area: queue; display: grid; gap: var(--s2); align-self: start; }
+.ms-queue ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+.ms-queue li {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4);
+  background: var(--surface); border-radius: var(--r-s); font-size: var(--t-sm); transition: opacity 400ms ease;
+}
+.ms-q { display: grid; min-width: 0; }
+.ms-qt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-qk { color: var(--muted); font-size: 0.75rem; }
+.ms-meter { flex: none; width: 56px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
+.ms-meter > span { display: block; height: 100%; background: var(--accent); transform-origin: left center; }
+.ms-queue li.up { box-shadow: inset 3px 0 0 var(--accent); }
+.ms-queue li.down { opacity: 0.45; }
+
+@keyframes ms-eq { to { transform: scaleY(1); } }
+@keyframes ms-blink { 50% { opacity: 0.3; } }
+
+@media (max-width: 899px) {
+  .mood.ms { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "stage" "learn" "queue"; gap: var(--s5); min-height: 0; }
+  .ms-stage, .ms-learn { padding: var(--s4); }
+}
+@media (max-width: 480px) {
+  .ms-card { gap: var(--s4); padding: var(--s3); }
+  .ms-rec { --rs: 96px; }
+  .ms-wave { height: 24px; margin-top: var(--s2); }
+  .ms-buttons { grid-template-columns: 1fr 1fr; }
+  .ms-buttons [data-act="keep"] { grid-column: 1 / -1; order: -1; }
+  .ms-meter { width: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-wave i { animation: none; transform: scaleY(0.55); }
+  .ms-chip i { animation: none; }
+  .ms-finger { display: none; }
+  .ms-fill, .ms-wave, .ms-card::before { transition: none; }
+}
+
+/* ---------- symmetric layout (his ask): heading centred, learning | spool card | up next, equal side panels ---------- */
+@media (min-width: 900px) {
+  .mood.ms {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "text text" "stage stage" "learn queue";
+    justify-items: stretch; row-gap: var(--s7);
+  }
+  .ms-text { justify-self: center; text-align: center; justify-items: center; max-width: 46rem; }
+  .ms-text p { max-width: 40rem; }
+  .ms-stage { justify-self: center; width: min(100%, 30rem); }
+  .ms-learn, .ms-queue { align-self: stretch; }
+}
+@media (min-width: 1100px) {
+  .mood.ms {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas: "text text text" "learn stage queue"; align-items: center;
+  }
+  .ms-stage { width: 100%; }
+}
+/* the side panels mirror each other: same surface, same padding, same height */
+.ms-queue { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--s5); align-content: start; }
+.ms-queue li { background: var(--bg); }
+/* the card: the spool big and centred on top, the song under it, all centred */
+.ms-card { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: var(--s4); padding-top: var(--s5); }
+.ms-rec { --rs: clamp(150px, 13vw, 230px); }
+.ms-info { justify-items: center; }
+.ms-tags { justify-content: center; }
+.ms-wave { justify-content: center; }
+@media (max-width: 480px) { .ms-rec { --rs: 132px; } }
+/* learning panel: its rows stay together, centred in the panel's height (it stretches to match its neighbours) */
+.ms-learn { align-content: center; gap: var(--s4); }
+.ms-why { min-height: 2.8em; }
+/* the centre card column is as tall as its two neighbours (the queue holds 8 rows now) */
+@media (min-width: 1100px) { .ms-stage { align-self: stretch; grid-template-rows: auto 1fr auto; } .ms-card { align-content: center; } }
