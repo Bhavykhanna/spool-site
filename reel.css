@@ -1,0 +1,288 @@
+/* The Reel: the app icon drops into a big spool that pays its tape out to the phone; the tape runs down the
+   page (scroll = playing it) and winds onto a second spool that turns back into the icon.
+   Complete without JS (reel.js only adds motion). Touch: light loops. Reduced motion: still. */
+
+/* top progress tape (scroll-driven, no JS) */
+.top { overflow: visible; }
+.top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent);
+  transform-origin: 0 50%; transform: scaleX(0); opacity: 0;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .top::after { opacity: 1; animation: grow-x linear both; animation-timeline: scroll(root block); }
+  }
+}
+@keyframes grow-x { to { transform: scaleX(1); } }
+
+/* ---------------- hero ---------------- */
+.hero { position: relative; }
+.hero-sticky { position: relative; min-height: calc(100svh - var(--top-h)); }
+.hero-grid { position: relative; z-index: 3; padding-block: clamp(40px, 9svh, 120px) var(--s7); pointer-events: none; }
+.hero-grid a, .hero-grid p { pointer-events: auto; }
+.hero-text { display: grid; gap: var(--s5); max-width: 40rem; }
+.lead { font-size: var(--t-lg); color: var(--muted); max-width: 32rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); margin-top: var(--s3); }
+.btn-lg { min-height: 56px; padding: 0 var(--s6); font-size: 1.0625rem; }
+.facts-line { color: var(--muted); font-size: var(--t-sm); margin-top: var(--s3); }
+
+/* stage = the whole hero box: spool bottom-left, phone right, tape between */
+.hero-stage { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.reel-slot {
+  --spool: clamp(260px, min(60vw, 110svh), 1500px);
+  position: absolute; width: var(--spool); aspect-ratio: 1;
+  left: calc(max(var(--gutter), (100% - var(--width)) / 2) - var(--spool) * 0.14);
+  bottom: calc(var(--spool) * -0.2);
+  transform-origin: 50% 50%;
+}
+.spool { width: 100%; height: 100%; overflow: visible; display: block; }
+.spool .sp-stem, .spool .sp-flag { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.reel-slot.gl-on .sp-head { opacity: 0; transition: opacity 600ms ease; }
+.reel-slot .reel-gl { opacity: 0; transition: opacity 600ms ease; }
+.reel-slot.gl-on .reel-gl { opacity: 1; }
+.phone-wrap {
+  --pw: clamp(180px, calc((100svh - var(--top-h)) * 0.84 * 0.45), 360px);
+  position: absolute; width: var(--pw); top: 50%; translate: 0 -50%;
+  right: calc(max(var(--gutter), (100% - var(--width)) / 2) + 1%);
+}
+.hero-phone { width: 100%; max-width: none; pointer-events: auto; }
+.callouts { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+.callouts { display: none; }
+.callouts-right .callouts { display: block; }
+.callouts li { position: absolute; left: calc(100% + 10px); display: flex; flex-direction: row-reverse; align-items: center; gap: 10px;
+  font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
+.callouts li::after { content: ""; width: 36px; height: 1px; background: rgb(243 241 236 / 0.35); }
+.callouts span { padding: 4px 10px; border-radius: var(--r-pill); background: rgb(14 14 17 / 0.8); }
+.callouts .c-mood { top: 29%; }
+.callouts .c-skip { top: 74%; }
+.callouts .c-keep { top: 81%; }
+.callouts .c-keep span { color: var(--accent); }
+
+/* ---------------- the tape (one SVG over the whole page, behind content) ---------------- */
+.ptape { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+body { position: relative; }
+.pt-guide { fill: none; stroke: none; }
+.pt-band { fill: none; stroke: var(--accent); stroke-width: 24px; stroke-linecap: butt; stroke-linejoin: round; }
+.pt-hero { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pt-ticks { fill: none; stroke: #0e0e11; stroke-opacity: 0.35; stroke-width: 24px; stroke-dasharray: 1.5 30; }
+.pt-page, .pt-page-ticks { display: none; }
+.has-ptape .pt-page, .has-ptape .pt-page-ticks { display: block; }
+.pt-text { font: 700 11.5px var(--f-head); letter-spacing: 0.08em; text-transform: uppercase; fill: var(--on-accent); dominant-baseline: central; }
+
+/* ---------------- get: the second spool winds the tape back up and becomes the icon ---------------- */
+.takeup { position: relative; }
+.takeup .get-mark { width: 100%; height: 100%; }
+.takeup .spool { position: absolute; inset: 0; }
+.takeup.live .get-mark { opacity: 0; }
+.takeup-bg { position: absolute; inset: 0; border-radius: 30px; background: var(--surface); opacity: 0; }
+
+/* intro start state (inline head script adds .intro; reel.js removes it; 3.5 s safety shows it anyway) */
+.intro .reel-slot { opacity: 0; animation: safety-show 0s 3.5s forwards; }
+.intro .pt-hero { stroke-dashoffset: 1; }
+.intro .pt-text, .intro .pt-hero-ticks { opacity: 0; }
+.intro .callouts li { opacity: 0; }
+@keyframes safety-show { to { opacity: 1; } }
+
+/* ---------------- feature rail ---------------- */
+.rail { padding-block: var(--section) 0; }
+/* ---------- the writing arrives with the tape ---------- */
+/* words rise in a beat after the tape crosses into the section (it races across first), one after another */
+.motion .rv { transition: opacity 380ms var(--ease-out), transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(140ms + var(--i, 0) * 70ms); }
+.motion .rv-wait .rv { opacity: 0; transform: translateY(16px); }
+/* one phrase per heading takes the tape's colour: amber sweeps through it left to right once it has landed */
+.hl { color: var(--accent); }
+.motion .hl {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--text), var(--text));
+  background-repeat: no-repeat; background-size: 0% 100%, 100% 100%;
+  transition: background-size 450ms cubic-bezier(0.65, 0, 0.35, 1) 380ms;
+}
+.motion .inked .hl { background-size: 100% 100%, 100% 100%; }
+/* while the rail is pinned the tape lives inside it: down the left, across under the cards, down the right */
+.rail-sticky { position: relative; }
+.rail-pt { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; display: none; }
+.has-ptape .rail[data-pinned] .rail-pt { display: block; }
+.has-ptape .rail[data-pinned] .rail-tape { display: none; }
+.rail-head, .rail-view { position: relative; z-index: 1; }
+.rail-sticky { display: grid; gap: var(--s6); }
+.rail-head h2 { max-width: 20ch; }
+.rail-view { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: var(--section); }
+.rail-view::-webkit-scrollbar { display: none; }
+.rail-track {
+  position: relative; display: flex; gap: var(--s5); width: max-content;
+  padding-inline: max(var(--gutter), calc((100vw - var(--width)) / 2)); padding-top: var(--s6);
+}
+.rail-tape {
+  position: absolute; left: 0; right: 0; top: calc(var(--s6) + 96px); height: 18px; background:
+    repeating-linear-gradient(90deg, var(--accent) 0 60px, #e3a82e 60px 62px);
+  opacity: 0.9; z-index: 0;
+}
+.feat {
+  position: relative; z-index: 1; scroll-snap-align: start; width: clamp(250px, 24vw, 340px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--s5);
+  display: grid; gap: var(--s3); align-content: start;
+}
+.feat h3 { margin: 0; font: 600 1.25rem/1.2 var(--f-head); letter-spacing: -0.01em; }
+.feat p { color: var(--muted); font-size: var(--t-sm); }
+.art {
+  position: relative; height: 150px; border-radius: var(--r-m); background: var(--bg); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: var(--s2);
+}
+.art i, .art b { display: block; }
+/* lyrics: lines lit one by one */
+.f-lyrics .art { flex-direction: column; align-items: flex-start; padding-inline: var(--s5); gap: 9px; }
+.f-lyrics .art i { height: 7px; border-radius: 4px; background: rgb(243 241 236 / 0.16); width: var(--w, 70%); }
+.f-lyrics .art i:nth-child(2) { --w: 52%; } .f-lyrics .art i:nth-child(3) { --w: 84%; }
+.f-lyrics .art i:nth-child(4) { --w: 46%; } .f-lyrics .art i:nth-child(5) { --w: 74%; } .f-lyrics .art i:nth-child(6) { --w: 60%; }
+/* playlists: stacked cards */
+.f-lists .art i { position: absolute; width: 46%; height: 64%; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); }
+.f-lists .art i:nth-child(1) { transform: translate(-22%, 4%) rotate(-10deg); }
+.f-lists .art i:nth-child(2) { transform: translate(0, 0) rotate(0deg); background: #2b2b32; }
+.f-lists .art i:nth-child(3) { transform: translate(22%, 4%) rotate(10deg); background: var(--accent); }
+/* themes: swatches */
+.f-theme .art i { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgb(243 241 236 / 0.2); }
+.f-theme .art i:nth-child(1) { background: #0e0e11; } .f-theme .art i:nth-child(2) { background: #3a3a42; }
+.f-theme .art i:nth-child(3) { background: var(--accent); } .f-theme .art i:nth-child(4) { background: #f3f1ec; }
+.f-theme .art i:nth-child(5) { background: #8a6a2a; }
+/* equalizer: bars */
+.f-eq .art { align-items: flex-end; padding-bottom: 28px; gap: 10px; }
+.f-eq .art i { width: 14px; height: 80px; border-radius: 7px; background: var(--accent); transform-origin: 50% 100%; transform: scaleY(var(--h, 0.5)); }
+.f-eq .art i:nth-child(1) { --h: .45 } .f-eq .art i:nth-child(2) { --h: .8 } .f-eq .art i:nth-child(3) { --h: .6 }
+.f-eq .art i:nth-child(4) { --h: .95 } .f-eq .art i:nth-child(5) { --h: .55 } .f-eq .art i:nth-child(6) { --h: .7 } .f-eq .art i:nth-child(7) { --h: .4 }
+/* connect: rings out of a dot */
+.f-bt .art i { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0.5; }
+.f-bt .art i:nth-child(2) { transform: scale(1.8); opacity: .3; } .f-bt .art i:nth-child(3) { transform: scale(2.6); opacity: .15; }
+.f-bt .art b { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+/* widget: a tiny widget with a progress line */
+.f-widget .art i:nth-child(1) { width: 70%; height: 64px; border-radius: 18px; background: var(--raised); position: absolute; }
+.f-widget .art i:nth-child(2) { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); transform: translateX(-62px); }
+.f-widget .art i:nth-child(3) { position: absolute; width: 40%; height: 4px; border-radius: 2px; background: rgb(243 241 236 / 0.5); transform-origin: 0 50%; transform: translateX(10px) scaleX(.5); }
+/* duplicates: two rows that meet */
+.f-dupes .art { flex-direction: column; gap: 10px; }
+.f-dupes .art i { width: 70%; height: 30px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); }
+.f-dupes .art i:nth-child(2) { border-color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .feat.on .art i, .feat.on .art b { animation-play-state: running; }
+  .art i, .art b { animation-play-state: paused; }
+  .f-lyrics .art i { animation: lyric 4.8s steps(1) infinite; }
+  .f-lyrics .art i:nth-child(2) { animation-delay: .8s } .f-lyrics .art i:nth-child(3) { animation-delay: 1.6s }
+  .f-lyrics .art i:nth-child(4) { animation-delay: 2.4s } .f-lyrics .art i:nth-child(5) { animation-delay: 3.2s } .f-lyrics .art i:nth-child(6) { animation-delay: 4s }
+  .f-lists .art i:nth-child(3) { animation: shuffle 3.6s var(--ease-in-out) infinite; }
+  .f-lists .art i:nth-child(1) { animation: shuffle-b 3.6s var(--ease-in-out) infinite; }
+  .f-theme .art i { animation: swatch 3s var(--ease-in-out) infinite; }
+  .f-theme .art i:nth-child(2) { animation-delay: .15s } .f-theme .art i:nth-child(3) { animation-delay: .3s }
+  .f-theme .art i:nth-child(4) { animation-delay: .45s } .f-theme .art i:nth-child(5) { animation-delay: .6s }
+  .f-eq .art i { animation: eq 1.1s ease-in-out infinite alternate; }
+  .f-eq .art i:nth-child(2n) { animation-duration: .8s } .f-eq .art i:nth-child(3n) { animation-duration: 1.4s }
+  .f-eq .art i:nth-child(5) { animation-duration: .95s }
+  .f-bt .art i { animation: ring 2.4s var(--ease-out) infinite; }
+  .f-bt .art i:nth-child(2) { animation-delay: .8s } .f-bt .art i:nth-child(3) { animation-delay: 1.6s }
+  .f-widget .art i:nth-child(3) { animation: prog 5s linear infinite; }
+  .f-dupes .art i:nth-child(1) { animation: dupe-a 3.2s var(--ease-in-out) infinite; }
+  .f-dupes .art i:nth-child(2) { animation: dupe-b 3.2s var(--ease-in-out) infinite; }
+}
+@keyframes lyric { 0% { background: var(--accent); transform: scaleX(1.03); } 16.6%, 100% { background: rgb(243 241 236 / 0.16); transform: none; } }
+@keyframes shuffle { 0%, 20% { transform: translate(22%, 4%) rotate(10deg); } 45%, 70% { transform: translate(0, -18%) rotate(0deg) scale(1.05); } 100% { transform: translate(22%, 4%) rotate(10deg); } }
+@keyframes shuffle-b { 0%, 20% { transform: translate(-22%, 4%) rotate(-10deg); } 45%, 70% { transform: translate(-34%, 10%) rotate(-16deg); } 100% { transform: translate(-22%, 4%) rotate(-10deg); } }
+@keyframes swatch { 0%, 100% { transform: none; } 30% { transform: translateY(-14px) scale(1.12); } 60% { transform: none; } }
+@keyframes eq { from { transform: scaleY(0.2); } to { transform: scaleY(var(--h)); } }
+@keyframes ring { from { transform: scale(0.6); opacity: .8; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes prog { from { transform: translateX(10px) scaleX(0); } to { transform: translateX(10px) scaleX(1); } }
+@keyframes dupe-a { 0%, 15% { transform: translateY(0); } 45%, 70% { transform: translateY(20px); opacity: .4; } 100% { transform: translateY(0); } }
+@keyframes dupe-b { 0%, 15% { transform: translateY(0); } 45%, 70% { transform: translateY(-20px) scale(1.04); } 100% { transform: translateY(0); } }
+
+/* desktop pinned rail: vertical scroll pans the track sideways (reel.js sets height + --x) */
+.motion .rail[data-pinned] { padding-top: 0; }
+.motion .rail[data-pinned] .rail-sticky { position: sticky; top: var(--top-h); height: calc(100svh - var(--top-h)); align-content: center; overflow: clip; }
+.motion .rail[data-pinned] .rail-view { overflow: visible; padding-bottom: 0; }
+.motion .rail[data-pinned] .rail-track { transform: translateX(var(--x, 0px)); }
+.motion .rail[data-pinned] .rail-tape { background-position-x: calc(var(--x, 0px) * -0.5); }
+
+/* ---------------- privacy: the tape coiled up inside a phone ---------------- */
+.privacy-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s8); align-items: center; }
+.privacy-body { display: grid; gap: var(--s6); }
+.privacy .facts { grid-template-columns: 1fr; gap: var(--s4); max-width: 40rem; }
+.privacy .facts li { position: relative; padding-left: var(--s6); }
+.privacy .facts li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 16px; height: 8px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 5px, #c98a17 5px 6px); }
+.keep-vis { justify-self: center; width: min(100%, 340px); }
+.keep-vis svg { width: 100%; height: auto; display: block; overflow: visible; }
+.kv-phone { fill: #050507; stroke: #2a2a31; stroke-width: 1.5; }
+.kv-screen { fill: var(--surface); }
+.kv-tape { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; }
+.kv-ticks { fill: none; stroke: #0e0e11; stroke-opacity: .35; stroke-width: 9; stroke-dasharray: 1 9; }
+.kv-hub { fill: #f3f1ec; }
+.kv-coil { transform-box: view-box; transform-origin: 100px 150px; }
+@media (prefers-reduced-motion: no-preference) {
+  .kv-coil { animation: r-turn 26s linear infinite; }
+  .kv-ticks { animation: kv-run 2.4s linear infinite; }
+  .privacy.is-off .kv-coil, .privacy.is-off .kv-ticks { animation-play-state: paused; }
+}
+@keyframes kv-run { to { stroke-dashoffset: -20; } }
+
+/* ---------------- questions: two columns on wide screens ---------------- */
+.faq dl { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--s6) var(--s8); }
+.faq dl > div { padding-top: var(--s4); border-top: 1px solid var(--line); }
+
+/* ---------------- get: the finale ---------------- */
+.get { padding-block: var(--section) calc(var(--section) * 1.2); gap: var(--s5); }
+.get h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); }
+.takeup { width: clamp(140px, 14vw, 210px); height: auto; aspect-ratio: 1; margin-bottom: var(--s3); }
+
+/* ---------------- phones / narrow ---------------- */
+@media (max-width: 860px) {
+  .hero-sticky { min-height: 0; }
+  .hero-grid { padding-block: var(--s6) 0; }
+  .hero-stage { position: relative; height: min(118vw, 560px); }
+  .reel-slot { --spool: min(76vw, 400px); left: -12vw; bottom: -6%; }
+  .phone-wrap { --pw: min(40vw, 220px); top: 46%; right: var(--gutter); }
+  .callouts { display: none; }
+  .privacy-grid { grid-template-columns: 1fr; gap: var(--s6); }
+  .keep-vis { width: min(62vw, 260px); }
+}
+@media (max-width: 480px) {
+  .pt-band, .pt-ticks { stroke-width: 18px; }
+  .pt-text { font-size: 9px; }
+}
+@keyframes r-turn { to { transform: rotate(360deg); } }
+.pt-label { display: none; }
+.has-ptape .pt-label { display: block; }
+.pt-cap { font-size: 12.5px; letter-spacing: 0.1em; }
+/* the story lines are labels stuck on the tape: a plate a little wider and taller than the band */
+.pt-thin { fill: var(--accent); display: none; }
+.has-ptape .pt-thin { display: block; }
+.pt-plate { fill: #ffd27a; stroke: #0e0e11; stroke-opacity: 0.25; stroke-width: 1; }
+.pt-page-text { display: none; font-size: 10.5px; fill-opacity: 0.62; }
+.has-ptape .pt-page-text { display: block; }
+/* during the flight the icon passes over the sticky header (it lifts off the logo) */
+.hero-stage.flying { z-index: 30; }
+.hero:has(.hero-stage.flying) { position: relative; z-index: 30; }
+.intro .pt-page, .intro .pt-page-ticks, .intro .pt-label, .intro .pt-page-text { opacity: 0; }
+/* phone: every text link is a full 44 px tap target (psych-audit, WCAG 2.5.8 / Apple HIG) */
+@media (pointer: coarse) {
+  .actions .link, .foot-col a, .privacy-body a, .faq a, .ms-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand { min-height: 44px; }
+}
+
+/* the peak: the icon is whole again. One small lift and a single amber ring, then stillness (peak-end rule) */
+.takeup::after { content: ""; position: absolute; inset: -6px; border-radius: 36px; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+.motion .takeup.done::after { animation: tu-ring 900ms cubic-bezier(0.16, 1, 0.3, 1) 1; }
+.motion .takeup.done { animation: tu-lift 700ms cubic-bezier(0.34, 1.4, 0.64, 1) 1; }
+@keyframes tu-ring { 0% { opacity: 0.9; transform: scale(0.96); } 100% { opacity: 0; transform: scale(1.18); } }
+@keyframes tu-lift { 0% { transform: scale(1); } 45% { transform: scale(1.05); } 100% { transform: scale(1); } }
+.get-again { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s5); margin-top: var(--s2); font-size: var(--t-sm); }
+@media (prefers-reduced-motion: reduce) { .takeup.done, .takeup.done::after { animation: none; } }
+
+/* pause for everything that keeps moving (WCAG 2.2.2); hidden when the system already asks for less motion */
+.motion-toggle { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.motion-toggle:hover { color: var(--text); }
+@media (pointer: coarse) { .motion-toggle { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+.motion-paused .art i, .motion-paused .art b, .motion-paused .kv-coil, .motion-paused .kv-ticks { animation-play-state: paused !important; }
+
+/* phones: the demo's text buttons are full 44 px targets too (audit: #ms-pause, #ms-again) */
+@media (max-width: 640px) { .ms-link { display: inline-flex; align-items: center; min-height: 44px; } }
+.get-again { align-items: center; }
+@media (max-width: 640px) { .ms .ms-link { display: inline-flex; align-items: center; min-height: 44px; } }
