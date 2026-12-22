@@ -559,6 +559,6 @@
 
   // real 3D spool: desktop with a mouse only, not on Save-Data
   if (deskQ.matches && !saveData) {
-    import('/reel-gl.js?v=9').then((m) => m.mount(slot, state).ready).catch(() => { /* SVG spool stays */ });
+    import('/reel-gl.js?v=10').then((m) => m.mount(slot, state).ready).catch(() => { /* SVG spool stays */ });
   }
 })();

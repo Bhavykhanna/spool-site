@@ -83,7 +83,7 @@
     const near = new IntersectionObserver((ens) => {
       if (!ens.some((en) => en.isIntersecting)) return;
       near.disconnect();
-      import('/reel-gl.js?v=9')
+      import('/reel-gl.js?v=10')
         .then((m) => m.mount(rec, glState, { frame: 'fill', note: true, baseSpin: 0, spinEase: 14 }).ready)
         .catch(back); // no WebGL: the SVG spool simply stays
     }, { rootMargin: '1200px' });
@@ -225,11 +225,15 @@
     await inn.finished.catch(() => {});
   }
 
-  // found when the bars agree and the next songs lead with that mood
+  // found as soon as the bars clearly agree: two songs' worth of yes, well ahead of every other mood.
+  // Otherwise (slower runs) once the next songs lead with that mood.
   function isFound() {
     const m = mood();
-    if (!KINDS.includes(m) || count < 7) return null;
+    if (!KINDS.includes(m) || count < 3) return null;
     if (auto && m !== target) return null;
+    const [a, b] = Object.values(w).sort((x, y) => y - x);
+    if (a >= 2 && a - b >= 1.5) return m;
+    if (count < 7) return null;
     const lead = [now, ...queue.slice(0, 2)].filter((s) => s.k === m).length;
     return lead >= 2 || (count >= 10 && lead >= 1) ? m : null;
   }

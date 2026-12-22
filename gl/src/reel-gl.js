@@ -298,15 +298,15 @@ export function mount(slot, state, opts) {
       noteG.position.set(-ux(58), -uy(61), -Z);
       pivot.add(noteG); root.add(pivot); noteG = pivot;
     }
-    // state.ring: bump it (any new number) to make the note ring once: a fast wobble that dies away + a small swell
+    // state.ring: bump it (any new number) to make the note ring once: two wobbles that die away + a small swell
     let ringSeen = state.ring, ringT = 99;
     function ringNote(dt) {
       if (!noteG) return;
       if (state.ring !== ringSeen) { ringSeen = state.ring; ringT = 0; }
       ringT += dt;
-      const env = ringT < 2.2 ? Math.exp(-ringT * 2.4) : 0;
-      noteG.rotation.z = 0.16 * env * Math.sin(ringT * 26);
-      noteG.rotation.x = 0.05 * env * Math.sin(ringT * 19 + 1);
+      const k = Math.min(1, ringT / 0.64), env = (1 - k) ** 0.7; // two full swings, then still
+      noteG.rotation.z = 0.16 * env * Math.sin(k * Math.PI * 4);
+      noteG.rotation.x = 0.05 * env * Math.sin(k * Math.PI * 4);
       noteG.scale.setScalar(1 + 0.08 * Math.exp(-ringT * 4) * (ringT < 2.2 ? 1 : 0));
     }
 
