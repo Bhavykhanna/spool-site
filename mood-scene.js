@@ -109,7 +109,11 @@
   function mood() {
     const r = Object.entries(w).sort((a, b) => b[1] - a[1]);
     if (!count) return 'learning';
-    if (r[0][1] <= 0) return 'still finding it';
+    if (r[0][1] <= 0) {
+      // nothing liked yet: say what it has ruled out, so the readout moves with every skip
+      const no = r.filter(([, v]) => v < 0).sort((a, b) => a[1] - b[1]).map(([k]) => k);
+      return no.length >= 2 ? `not ${no[0]} or ${no[1]}` : no.length ? `not ${no[0]}` : 'learning';
+    }
     if (r[1][1] > 0 && r[0][1] - r[1][1] < 1) return `${r[0][0]} + ${r[1][0]}`;
     return r[0][0];
   }

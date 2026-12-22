@@ -170,7 +170,14 @@
     // the story, one upright line per chapter, centred on the tape where it crosses into that section
     chapters(at);
     layoutRailTape(pinned, xL, xR);
-    if (!thin) { thin = document.createElementNS(NS, 'polygon'); thin.setAttribute('class', 'pt-thin'); tape.append(thin); }
+    if (!thin) {
+      thin = document.createElementNS(NS, 'polygon'); thin.setAttribute('class', 'pt-thin'); tape.append(thin);
+      // the strand's tip fades a little as it goes into the drum (full colour for 80 %, then down to 45 %)
+      const g = document.createElementNS(NS, 'linearGradient'); g.id = 'pt-thin-fade'; g.setAttribute('gradientUnits', 'userSpaceOnUse');
+      g.innerHTML = '<stop offset="0" stop-color="#f6b93b"/><stop offset=".8" stop-color="#f6b93b"/><stop offset="1" stop-color="#f6b93b" stop-opacity=".45"/>';
+      tape.prepend(g); thin.style.fill = 'url(#pt-thin-fade)'; thin.fade = g;
+    }
+    if (thinG) { thin.fade.setAttribute('x1', thinG.x0); thin.fade.setAttribute('x2', thinG.x1); thin.fade.setAttribute('y1', 0); thin.fade.setAttribute('y2', 0); }
     if (!revealRect) {
       const ns = 'http://www.w3.org/2000/svg';
       const cp = document.createElementNS(ns, 'clipPath'); cp.id = 'pt-reveal';
