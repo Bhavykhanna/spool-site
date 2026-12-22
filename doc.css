@@ -1,12 +1,12 @@
 /* Long-form pages (privacy policy). Loaded after style.css. */
-.doc { max-width: 44rem; padding-block: var(--s8) var(--s9); display: grid; gap: var(--s4); }
+.doc { max-width: 38rem; padding-block: var(--s8) var(--s9); display: grid; gap: var(--s4); }
 .doc h1 { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); }
 .doc h2 { font-size: 1.375rem; margin-top: var(--s6); }
-.doc p, .doc li { color: var(--muted); }
+.doc p, .doc li { color: #c8c5cc; } /* long text on a dark page: brighter than the short notes on the home page */
 .doc b { color: var(--text); font-weight: 600; }
 .doc ul { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--s3); }
-.doc li::marker { color: var(--accent); }
-.doc .meta { font-size: var(--t-sm); }
+.doc li::marker { color: var(--muted); } /* amber is for the tape, the links and the one action */
+.doc .meta { font-size: var(--t-sm); color: var(--muted); }
 .doc .short { background: var(--surface); border-radius: var(--r-m); padding: var(--s5); color: var(--text); margin-top: var(--s4); }
 .doc .short p + ul { margin-top: var(--s3); }
 .doc .short ul { color: var(--text); }
@@ -17,3 +17,31 @@
 .foot > .foot-base:first-child { border-top: 0; }
 .doc-foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3) var(--s7); text-align: center; }
 .doc-foot nav { flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s5); font-size: var(--t-sm); }
+
+/* the reel, kept simple: one spool rolls down beside the text with the scroll, unwinding its tape behind it.
+   doc.js rolls it and prints each section's words (data-tape); without it the spool rests at the end of its tape. */
+.hl { color: var(--accent); }
+.doc { position: relative; }
+.side-tape { --tw: 24px; --sp: 64px; position: absolute; top: 0; bottom: var(--s5); left: -72px; width: var(--tw); pointer-events: none; }
+.st-band {
+  position: absolute; inset: 0 0 calc(var(--sp) / 2);
+  background: repeating-linear-gradient(180deg, transparent 0 30px, rgb(14 14 17 / 0.35) 30px 31.5px) var(--accent);
+}
+.st-band i {
+  position: absolute; left: 0; width: 100%; display: flex; align-items: center; justify-content: flex-start; padding: 10px 0; writing-mode: vertical-rl; white-space: nowrap;
+  font: 700 11.5px/1 var(--f-head); letter-spacing: 0.08em; text-transform: uppercase; font-style: normal;
+  color: var(--on-accent); background: var(--accent);
+}
+.side-tape svg { position: absolute; bottom: 0; left: 50%; width: var(--sp); height: var(--sp); transform: translateX(-50%) rotate(90deg); }
+@media (max-width: 860px) {
+  .doc:has(.side-tape) { padding-left: 18px; }
+  .side-tape { --tw: 18px; --sp: 30px; left: calc(6px - var(--gutter)); }
+  .st-band i { font-size: 10px; letter-spacing: 0.06em; }
+}
+@media (min-width: 641px) and (max-width: 860px) { .side-tape { left: -12px; } }
+/* 404: two lines of text, but room for the tape to reach its spool */
+.doc-lost { min-height: 24rem; align-content: start; }
+/* the end: the spool lands beside the one action */
+.doc-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); margin-top: var(--s6); }
+.doc-end .link { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { min-height: 44px; }

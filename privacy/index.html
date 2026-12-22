@@ -9,8 +9,9 @@
   <meta name="theme-color" content="#0e0e11">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=4">
-  <link rel="stylesheet" href="/doc.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=7">
+  <link rel="stylesheet" href="/doc.css?v=10">
+  <script src="/doc.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +30,8 @@
 </header>
 
 <main id="main" class="doc wrap">
-  <h1>Privacy policy</h1>
+  <div class="side-tape" aria-hidden="true"><div class="st-band"></div><svg viewBox="-21 -21.7 42 43.4" aria-hidden="true"><defs><linearGradient id="st-shade" gradientUnits="userSpaceOnUse" x1="-17" x2="17" y1="0" y2="0"><stop offset="0" stop-opacity=".42"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></linearGradient><linearGradient id="st-rim" gradientUnits="userSpaceOnUse" x1="-21" x2="21" y1="0" y2="0"><stop offset="0" stop-opacity=".34"/><stop offset=".3" stop-opacity="0"/><stop offset=".6" stop-opacity="0"/><stop offset="1" stop-opacity=".4"/></linearGradient><clipPath id="st-clip"><path d="M-17,-14.5 H17 Q13,0 17,14.5 H-17 Q-13,0 -17,-14.5 Z"/></clipPath></defs><g class="st-drum"><path d="M-17,-14.5 H17 Q13,0 17,14.5 H-17 Q-13,0 -17,-14.5 Z" fill="#f6b93b"/><g clip-path="url(#st-clip)"><path class="st-thread" d="M-17,-6 L17,-10 M-17,0 L17,-4 M-17,6 L17,2 M-17,12 L17,8" fill="none" stroke="#0e0e11" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/></g><path d="M-17,-14.5 H17 Q13,0 17,14.5 H-17 Q-13,0 -17,-14.5 Z" fill="url(#st-shade)"/></g><rect x="-21" y="-21.5" width="42" height="7.5" rx="3.5" fill="#f3f1ec"/><rect x="-21" y="14" width="42" height="7.5" rx="3.5" fill="#f3f1ec"/><path class="st-notch" d="" fill="none" stroke="#0e0e11" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><g fill="url(#st-rim)"><rect x="-21" y="-21.5" width="42" height="7.5" rx="3.5"/><rect x="-21" y="14" width="42" height="7.5" rx="3.5"/></g></svg></div>
+  <h1 data-tape="Your music stays on your phone">Privacy <span class="hl">policy</span></h1>
   <p class="meta">Effective [EFFECTIVE DATE] · applies to the Spool app for Android (com.talkwe.spool)</p>
 
   <div class="short">
@@ -45,11 +47,11 @@
     </ul>
   </div>
 
-  <h2 id="who">Who we are</h2>
+  <h2 id="who" data-tape="One developer">Who we are</h2>
   <p>Spool is made by Bhavy Khanna, an independent developer in India ("we", "us"). We decide what Spool does
     with data and are responsible for it. Contact: <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a>.</p>
 
-  <h2 id="reads">What Spool reads on your phone (never sent)</h2>
+  <h2 id="reads" data-tape="Read here, never sent">What Spool reads on your phone (never sent)</h2>
   <ul>
     <li><b>Your music files</b> ("Music and audio" permission): to list and play them, and to read their tags (title,
       artist, album, genre, mood, lyrics) and cover art.</li>
@@ -58,7 +60,7 @@
       built-in model to group songs that sound alike. The audio never leaves the phone.</li>
   </ul>
 
-  <h2 id="keeps">What Spool keeps on your phone</h2>
+  <h2 id="keeps" data-tape="Kept on your phone">What Spool keeps on your phone</h2>
   <ul>
     <li>Your playlists, favourites, hidden folders and settings.</li>
     <li>What you played and skipped, to resume, show your history and let Mood match learn.</li>
@@ -70,7 +72,7 @@
     your Google account, Android may include your Spool playlists and settings in it under Google's terms; Mood
     match's notes are left out of that backup.</p>
 
-  <h2 id="sends">What Spool sends: anonymous Mood match notes</h2>
+  <h2 id="sends" data-tape="Anonymous notes, with an off switch">What Spool sends: anonymous Mood match notes</h2>
   <p>Mood match is still learning how people pick music, so Spool sends us short notes to help make it better for
     everyone. <b>This is on by default. You can turn it off at any time</b> in Settings, under "Help improve Mood
     match"; turning it off stops sending at once and deletes the notes still on your phone.</p>
@@ -101,7 +103,7 @@
     notes with that ID. Without that ID we have no way to tell which notes are yours, because they
     carry nothing else about you. More: <a class="link" href="/delete/">Delete your data</a>.</p>
 
-  <h2 id="firebase">Crash reports, usage statistics and update checks</h2>
+  <h2 id="firebase" data-tape="Crash reports, no song names">Crash reports, usage statistics and update checks</h2>
   <p>So we can find and fix problems, Spool uses Google Firebase:</p>
   <ul>
     <li><b>Crash reports</b> (Firebase Crashlytics): when Spool crashes or hits an error, a report with what went
@@ -121,12 +123,12 @@
     United States. These are needed to keep Spool working and are always on; they are not tied to your name or any
     account. Uninstalling Spool stops them.</p>
 
-  <h2 id="ads">Ads</h2>
+  <h2 id="ads" data-tape="No ads today">Ads</h2>
   <p>Spool shows no ads today. A later version may show a few light ads in its lists to help cover costs. Before
     that version is released, this policy will be updated to name the ad provider, what it collects, and the
     choices you have.</p>
 
-  <h2 id="permissions">Permissions and why</h2>
+  <h2 id="permissions" data-tape="Why each one is asked">Permissions and why</h2>
   <ul>
     <li><b>Music and audio:</b> to find and play your music files.</li>
     <li><b>Internet:</b> to send the Mood match notes, crash reports and usage statistics above, and to check
@@ -137,7 +139,7 @@
       until you turn it on. Spool only notices that an audio device connected; it does not scan for or store devices.</li>
   </ul>
 
-  <h2 id="rights">Your choices and rights</h2>
+  <h2 id="rights" data-tape="Your choice">Your choices and rights</h2>
   <ul>
     <li>Turn the Mood match notes off in Settings at any time.</li>
     <li>Delete your Mood match notes from Settings, or ask us what we hold for your random ID, or ask us to
@@ -147,25 +149,49 @@
       name someone to act for you.</li>
   </ul>
 
-  <h2 id="children">Children</h2>
+  <h2 id="children" data-tape="Ask a parent">Children</h2>
   <p>Spool is a general music player and is not made for children. If you are under 18, please ask a parent or
     guardian before using Spool, and turn off "Help improve Mood match". If you are a parent and think your child's
     notes were sent, email us their random ID and we will delete them.</p>
 
-  <h2 id="security">Security</h2>
+  <h2 id="security" data-tape="Sent encrypted">Security</h2>
   <p>Notes are sent over an encrypted connection (HTTPS) and stored with access limited to us. No system is
     perfectly secure, which is one more reason the notes carry no name or account.</p>
 
-  <h2 id="changes">Changes</h2>
+  <h2 id="changes" data-tape="Posted here">Changes</h2>
   <p>If this policy changes, the new version will be posted here with a new effective date. If a change affects what
     Spool sends, the app will tell you before it applies.</p>
 
-  <h2 id="contact">Contact</h2>
+  <h2 id="contact" data-tape="Write to us">Contact</h2>
   <p>Bhavy Khanna, India · <a class="link" href="mailto:support@talkwe.in">support@talkwe.in</a></p>
+
+  <div class="doc-end"><a class="btn" href="/#get">Get Spool</a><a class="link" href="/delete/">Delete your data</a></div>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-base doc-foot"><span>© 2026 Spool</span><nav aria-label="Pages"><a href="/">Home</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/delete/">Delete your data</a></nav></div>
+  <div class="wrap foot-in">
+    <nav class="foot-col foot-l" aria-label="Spool">
+      <a href="/#privacy">Your data</a>
+      <a href="/#get">Get Spool</a>
+      <a href="/#mood">Mood match</a>
+    </nav>
+    <div class="foot-brand">
+      <a class="brand foot-mark" href="/" aria-label="Spool home">
+        <img class="mark" src="/favicon.svg" width="48" height="48" alt="">
+        <span>Spool</span>
+      </a>
+      <p>Your music on a reel that keeps unwinding the next right song.</p>
+    </div>
+    <nav class="foot-col foot-r" aria-label="Legal">
+      <a href="/terms/">Terms of use</a>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/delete/">Delete your data</a>
+    </nav>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 Spool</span>
+    <a href="mailto:support@talkwe.in">support@talkwe.in</a>
+  </div>
 </footer>
 </body>
 </html>
