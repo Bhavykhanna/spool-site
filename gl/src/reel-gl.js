@@ -11,7 +11,7 @@
 //   tape plane on screen, ~20deg up), w (drum height / slot height) }.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, LatheGeometry, CylinderGeometry, BoxGeometry,
-  PlaneGeometry, MeshPhysicalMaterial, MeshStandardMaterial,
+  PlaneGeometry, SphereGeometry, TubeGeometry, CubicBezierCurve3, MeshPhysicalMaterial, MeshStandardMaterial,
   MeshBasicMaterial, CanvasTexture, SRGBColorSpace, Color, Vector2, Vector3, DirectionalLight,
   HemisphereLight, PMREMGenerator, DoubleSide, BackSide, NeutralToneMapping, RepeatWrapping, Euler
 } from 'three';
@@ -159,8 +159,15 @@ function makeEnvironment(renderer, track) {
 export function mount(slot, state, opts) {
   const o = opts || {};
   const fill = o.frame === 'fill';
-  const hx = fill ? 0.5 : HEAD_X, hy = fill ? 0.5 : HEAD_Y;
-  const VIEW_H = fill ? FILL_VIEW : VIEW;
+  // note: the whole app icon in 3D (spool + the note's stem and flag). The canvas grows past the slot by GROW on
+  // each side so the spool keeps most of its size. The icon's bounds (x -1.29..2.13, y -1.30..2.85; note 18 % shorter than the icon's) are centred.
+  const note = !!o.note && fill;
+  const GROW = note ? 0.18 : 0;
+  // centred on the slot (its found rings share that centre), fitting the slot's height
+  const NV = 4.15 * (1 + 2 * GROW) / 0.98;
+  const hx = note ? 0.5 - 0.42 / NV : fill ? 0.5 : HEAD_X;
+  const hy = note ? 0.5 + 0.775 / NV : fill ? 0.5 : HEAD_Y;
+  const VIEW_H = note ? NV : fill ? FILL_VIEW : VIEW;
   const BASE = Number.isFinite(o.baseSpin) ? o.baseSpin : 0.5;
   const EASE = Number.isFinite(o.spinEase) ? o.spinEase : 5;
   let resolveReady, rejectReady;
@@ -203,7 +210,7 @@ export function mount(slot, state, opts) {
     canvas.className = 'reel-gl';
     canvas.setAttribute('aria-hidden', 'true');
     const cs = canvas.style;
-    cs.position = 'absolute'; cs.inset = '0'; cs.width = '100%'; cs.height = '100%';
+    cs.position = 'absolute'; cs.inset = `${-GROW * 100}%`; cs.width = `${(1 + 2 * GROW) * 100}%`; cs.height = cs.width;
     cs.display = 'block'; cs.touchAction = 'auto';
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power', premultipliedAlpha: true });
     renderer.setClearColor(0x000000, 0);
@@ -267,6 +274,42 @@ export function mount(slot, state, opts) {
     const holeB = new Mesh(holeGeo, holeMat); holeB.position.y = -G / 2 - FT - 0.001;
     spin.add(top, bot, tape, core, holeT, holeB);
 
+    // the note: the icon's stem and flag as cream tubes, upright on screen (they do not roll or spin), a little in
+    // front of the drum like the icon draws them. Icon units -> world: (u - head) / 17.85, y up.
+    let noteG = null;
+    if (note) {
+      // the stem is 18 % shorter than the icon's (his call): the flag moves down with the stem's top
+      const U = 17.85, ux = (x) => (x - 42) / U, uy = (y) => (66 - y) / U, Z = 0.6, D = 9.23;
+      const sr = 4 / U, fr = 3.5 / U;
+      const stemGeo = new CylinderGeometry(sr, sr, uy(9.75 + D) - uy(61), 32, 1, true);
+      const capGeo = new SphereGeometry(1, 32, 16);
+      const curve = new CubicBezierCurve3(new Vector3(ux(58), uy(9.75 + D), Z), new Vector3(ux(70.5), uy(12.25 + D), Z),
+        new Vector3(ux(80.5), uy(22.25 + D), Z), new Vector3(ux(75.5), uy(39.75 + D), Z));
+      const flagGeo = new TubeGeometry(curve, 48, fr, 24, false);
+      track.push(stemGeo, capGeo, flagGeo);
+      noteG = new Group();
+      const stem = new Mesh(stemGeo, flangeMat); stem.position.set(ux(58), (uy(9.75 + D) + uy(61)) / 2, Z);
+      const c1 = new Mesh(capGeo, flangeMat); c1.scale.setScalar(sr); c1.position.set(ux(58), uy(61), Z);
+      const c2 = new Mesh(capGeo, flangeMat); c2.scale.setScalar(sr); c2.position.set(ux(58), uy(9.75 + D), Z);
+      const c3 = new Mesh(capGeo, flangeMat); c3.scale.setScalar(fr); c3.position.set(ux(75.5), uy(39.75 + D), Z);
+      noteG.add(stem, c1, c2, new Mesh(flagGeo, flangeMat), c3);
+      // it rings from the stem's foot (where it meets the spool), like a struck tuning fork
+      const pivot = new Group(); pivot.position.set(ux(58), uy(61), Z);
+      noteG.position.set(-ux(58), -uy(61), -Z);
+      pivot.add(noteG); root.add(pivot); noteG = pivot;
+    }
+    // state.ring: bump it (any new number) to make the note ring once: a fast wobble that dies away + a small swell
+    let ringSeen = state.ring, ringT = 99;
+    function ringNote(dt) {
+      if (!noteG) return;
+      if (state.ring !== ringSeen) { ringSeen = state.ring; ringT = 0; }
+      ringT += dt;
+      const env = ringT < 2.2 ? Math.exp(-ringT * 2.4) : 0;
+      noteG.rotation.z = 0.16 * env * Math.sin(ringT * 26);
+      noteG.rotation.x = 0.05 * env * Math.sin(ringT * 19 + 1);
+      noteG.scale.setScalar(1 + 0.08 * Math.exp(-ringT * 4) * (ringT < 2.2 ? 1 : 0));
+    }
+
     // stripe smear on fast spin: faint copies of the drum trailing the motion
     const GHOSTS = 3;
     const ghosts = [];
@@ -294,8 +337,8 @@ export function mount(slot, state, opts) {
     // ---------- sizing ----------
     let W = 0, H = 0, aspect = 1;
     function resize() {
-      const w = Math.max(1, Math.round(slot.clientWidth));
-      const h = Math.max(1, Math.round(slot.clientHeight));
+      const w = Math.max(1, Math.round(slot.clientWidth * (1 + 2 * GROW)));
+      const h = Math.max(1, Math.round(slot.clientHeight * (1 + 2 * GROW)));
       if (w === W && h === H) return false;
       W = w; H = h; aspect = w / h;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
@@ -428,6 +471,7 @@ export function mount(slot, state, opts) {
       ghostMat.opacity = 0.3 * blurAmt;
 
       updateExit(rt);
+      if (!still) ringNote(dt);
       haloMat.opacity = 0.4 + 0.3 * wet;
       const hs = Math.min(4.6, view * 0.95);
       haloMesh.scale.set(hs, hs, 1);

@@ -74,15 +74,19 @@
       matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1000px)').matches &&
       !(navigator.connection && navigator.connection.saveData)) {
     const css = document.createElement('style');
-    css.textContent = '.ms-rec.gl-on .ms-spool{opacity:0}.ms-rec .reel-gl{filter:drop-shadow(0 10px 18px rgb(0 0 0/.45))}';
+    css.textContent = '.ms-rec.gl-on .ms-spool,.ms-rec.gl-wait .ms-spool{opacity:0}.ms-rec .reel-gl{filter:drop-shadow(0 10px 18px rgb(0 0 0/.45))}';
     document.head.append(css);
+    // the flat SVG spool waits hidden while the 3D icon loads (no swap from old to new on screen); back if it fails
+    rec.classList.add('gl-wait');
+    const back = () => rec.classList.remove('gl-wait');
+    setTimeout(() => { if (!rec.classList.contains('gl-on')) back(); }, 6000);
     const near = new IntersectionObserver((ens) => {
       if (!ens.some((en) => en.isIntersecting)) return;
       near.disconnect();
-      import('/reel-gl.js?v=3')
-        .then((m) => m.mount(rec, glState, { frame: 'fill', baseSpin: 0, spinEase: 14 }).ready)
-        .catch(() => {}); // no WebGL: the SVG spool simply stays
-    }, { rootMargin: '400px' });
+      import('/reel-gl.js?v=9')
+        .then((m) => m.mount(rec, glState, { frame: 'fill', note: true, baseSpin: 0, spinEase: 14 }).ready)
+        .catch(back); // no WebGL: the SVG spool simply stays
+    }, { rootMargin: '1200px' });
     near.observe(sec);
   }
 
@@ -237,6 +241,9 @@
     why(`Mood found: ${k}. The queue now leads with ${k} songs.`);
     found.classList.add('on');
     if (reduce) return;
+    glState.ring = (glState.ring || 0) + 1; // the 3D note rings
+    stage.classList.add('ms-ringing');      // the rings may spread past the stage, over the panels beside it
+    clearTimeout(ringOff); ringOff = setTimeout(() => stage.classList.remove('ms-ringing'), 2400);
     found.animate([{ opacity: 0, transform: 'scale(0.92)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: E });
     stage.querySelectorAll('.ms-ring').forEach((r, n) => r.animate(
       [{ transform: 'scale(1)', opacity: 0.6 }, { transform: 'scale(1.55)', opacity: 0 }],
@@ -244,7 +251,8 @@
     $('ms-mood').animate([{ transform: 'scale(1.35)' }, { transform: 'none' }], { duration: 700, easing: E });
     rate(1.8, 500);
   }
-  function hideFound() { found.classList.remove('on'); }
+  let ringOff = 0;
+  function hideFound() { found.classList.remove('on'); stage.classList.remove('ms-ringing'); }
 
   // the ghost finger
   let fx = 0, fy = 0;

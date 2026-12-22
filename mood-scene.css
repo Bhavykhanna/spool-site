@@ -183,3 +183,5 @@
 .ms-why { min-height: 2.8em; }
 /* the centre card column is as tall as its two neighbours (the queue holds 8 rows now) */
 @media (min-width: 1100px) { .ms-stage { align-self: stretch; grid-template-rows: auto 1fr auto; } .ms-card { align-content: center; } }
+/* while the found rings play: nothing slides sideways then, so the stage stops clipping and sits above the panels */
+.ms-stage.ms-ringing { overflow: visible; z-index: 2; }
