@@ -195,3 +195,4 @@ nav .nav-cta:hover { color: var(--on-accent); background: #ffc95c; }
   .foot-brand { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
   .foot-col a, .foot-base a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+.foot-brand p { text-wrap: balance; }
