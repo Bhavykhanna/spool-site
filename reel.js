@@ -68,6 +68,8 @@
     takeEl = svg.cloneNode(true);
     takeEl.innerHTML = takeEl.innerHTML.replaceAll('sp-clip', 'tu-clip').replaceAll('sp-shade', 'tu-shade');
     const bg = document.createElement('div'); bg.className = 'takeup-bg';
+    // the tape lands in the gap under the note's foot and above the lower flange, never through the white parts
+    const tx = takeEl.querySelector('.sp-exit'); tx.setAttribute('cx', '15.6'); tx.setAttribute('cy', '8');
     takeup.prepend(takeEl); takeup.prepend(bg);
     take = Spool(takeEl); take.bg = bg;
   }
