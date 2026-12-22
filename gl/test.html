@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reel-gl test</title>
+<style>
+  html, body { margin: 0; background: #0e0e11; color: #f3f1ec; font: 13px/1.4 system-ui, sans-serif; }
+  .stage { display: flex; gap: 24px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .reel-slot { position: relative; width: 600px; height: 600px; outline: 1px dashed #2a2a30; }
+  .tape-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+  .icon-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .marker { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #f3f1ec; opacity: .8; pointer-events: none; display: none; }
+  .panel { display: grid; gap: 10px; min-width: 300px; }
+  label { display: grid; grid-template-columns: 60px 1fr 48px; gap: 8px; align-items: center; }
+  input[type=range] { width: 100%; accent-color: #f6b93b; }
+  button { background: #1c1c21; color: #f3f1ec; border: 1px solid #333; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button.on { border-color: #f6b93b; color: #f6b93b; }
+  #status { color: #a8a49a; white-space: pre; font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="reel-slot" id="slot"><svg id="tapeSvg" class="tape-svg"><path id="tapePath" d="" fill="none" stroke="#f6b93b" stroke-width="7" stroke-linecap="round"/></svg><div class="marker" id="mS"></div><svg id="iconSvg" class="icon-svg" viewBox="0 0 108 108"><g transform="translate(22.39 21.32) scale(0.66)"><g id="iconReel" transform="translate(42 66) scale(0.85) rotate(-20)" fill="none" stroke="#7fd" stroke-width="0.6"><path d="M-17,-14 H17 Q13,0 17,14 H-17 Q-13,0 -17,-14 Z"/><path d="M-17.5,-21.5 H17.5 A3.5,3.5 0 0 1 21,-18 V-17.5 A3.5,3.5 0 0 1 17.5,-14 H-17.5 A3.5,3.5 0 0 1 -21,-17.5 V-18 A3.5,3.5 0 0 1 -17.5,-21.5 Z"/><path d="M-17.5,14 H17.5 A3.5,3.5 0 0 1 21,17.5 V18 A3.5,3.5 0 0 1 17.5,21.5 H-17.5 A3.5,3.5 0 0 1 -21,18 V17.5 A3.5,3.5 0 0 1 -17.5,14 Z"/></g><path d="M58,61 V9.75" stroke="#f3f1ec" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M58,9.75 C70.5,12.25 80.5,22.25 75.5,39.75" stroke="#f3f1ec" stroke-width="7" stroke-linecap="round" fill="none"/></g></svg></div>
+  <div class="panel">
+    <label>intro <input id="intro" type="range" min="0" max="1" step="0.001" value="0"><span></span></label>
+    <label>p <input id="p" type="range" min="0" max="1" step="0.001" value="0"><span></span></label>
+    <label>spin <input id="spin" type="range" min="0" max="14" step="0.1" value="0"><span></span></label>
+    <label>wound <input id="wound" type="range" min="0" max="1" step="0.001" value="1"><span></span></label>
+    <label>size <input id="size" type="range" min="240" max="1000" step="10" value="600"><span></span></label>
+    <div>
+      <button id="auto" class="on">auto</button>
+      <button id="vis" class="on">visible</button>
+      <button id="replay">replay intro</button>
+      <button id="markers" class="on">page tape stand-in</button>
+      <button id="iconBtn" class="on">icon note + outline</button>
+    </div>
+    <div id="status">mounting...</div>
+  </div>
+</div>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  const state = { intro: 0, p: 0, spin: 0, wound: 1, visible: true };
+  window.__state = state;
+  window.__res = { ready: null, error: null };
+  const slot = document.getElementById('slot');
+  const ids = ['intro', 'p', 'spin', 'wound', 'size'];
+  const el = Object.fromEntries(ids.map((k) => [k, document.getElementById(k)]));
+  let auto = q.get('auto') !== '0';
+  let t0 = performance.now();
+  const autoBtn = document.getElementById('auto');
+  autoBtn.classList.toggle('on', auto);
+  const setSize = (s) => { slot.style.width = slot.style.height = s + 'px'; };
+  for (const k of ids) if (q.has(k)) el[k].value = q.get(k);
+  setSize(+el.size.value);
+  for (const k of ids) el[k].addEventListener('input', () => {
+    if (k === 'size') setSize(+el.size.value);
+    else { auto = false; autoBtn.classList.remove('on'); }
+  });
+  autoBtn.onclick = () => { auto = !auto; autoBtn.classList.toggle('on', auto); t0 = performance.now(); };
+  document.getElementById('replay').onclick = () => { auto = true; autoBtn.classList.add('on'); t0 = performance.now(); };
+  const visBtn = document.getElementById('vis');
+  visBtn.onclick = () => { state.visible = !state.visible; visBtn.classList.toggle('on', state.visible); };
+  let showM = true, showIcon = q.get('icon') !== '0';
+  const iconSvg = document.getElementById('iconSvg'), iconBtn = document.getElementById('iconBtn');
+  iconBtn.classList.toggle('on', showIcon); iconSvg.style.display = showIcon ? 'block' : 'none';
+  iconBtn.onclick = () => { showIcon = !showIcon; iconBtn.classList.toggle('on', showIcon); iconSvg.style.display = showIcon ? 'block' : 'none'; };
+  document.getElementById('markers').onclick = (e) => { showM = !showM; e.target.classList.toggle('on', showM); };
+  const status = document.getElementById('status');
+  const mS = document.getElementById('mS'), tapePath = document.getElementById('tapePath'), tapeSvg = document.getElementById('tapeSvg');
+
+  // auto: hold 0.6 s, intro 0 -> 1 over 1.6 s, then p sweeps (wound follows, spin = scroll speed)
+  let lastP = 0, frames = 0, fpsT = performance.now(), fps = 0;
+  function loop(now) {
+    if (auto) {
+      const s = (now - t0) / 1000;
+      el.intro.value = Math.min(1, Math.max(0, (s - 0.6) / 1.6));
+      const u = Math.max(0, s - 2.6);
+      const pv = u > 0 ? 0.5 - 0.5 * Math.cos(u * 0.5) : 0;
+      el.p.value = pv;
+      el.wound.value = 1 - pv;
+      el.spin.value = Math.min(14, Math.abs(pv - lastP) * 60 * 25);
+      lastP = pv;
+    }
+    state.intro = +el.intro.value; state.p = +el.p.value; state.spin = +el.spin.value; state.wound = +el.wound.value;
+    for (const k of ids) el[k].nextElementSibling.textContent = (+el[k].value).toFixed(k === 'size' ? 0 : 2);
+    frames++;
+    if (now - fpsT > 1000) { fps = frames * 1000 / (now - fpsT); frames = 0; fpsT = now; }
+    const te = state.tapeEnd, ex = state.exit;
+    mS.style.display = showM && ex ? 'block' : 'none';
+    tapeSvg.style.display = showM && ex ? 'block' : 'none';
+    if (ex && te) {
+      mS.style.left = ex.x + 'px'; mS.style.top = ex.y + 'px';
+      const x1 = ex.x + te.dx * 60, y1 = ex.y + te.dy * 60;
+      tapePath.setAttribute('d', `M${ex.x.toFixed(1)},${ex.y.toFixed(1)} Q${x1.toFixed(1)},${y1.toFixed(1)} ${(x1 + 90).toFixed(1)},${y1.toFixed(1)} H${(slot.clientWidth + 300).toFixed(0)}`);
+    }
+    status.textContent = `ready: ${window.__res.ready}  ${window.__res.error || ''}\ngl-on: ${slot.classList.contains('gl-on')}\npage fps: ${fps.toFixed(0)}` +
+      (ex ? `\nexit px ${ex.x.toFixed(1)},${ex.y.toFixed(1)}  dir ${te.dx.toFixed(2)},${te.dy.toFixed(2)}` : '');
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  try {
+    const mod = await import('/reel-gl.js?v=' + Date.now());
+    const h = mod.mount(slot, state);
+    window.__handle = h;
+    h.ready.then(() => { window.__res.ready = true; }, (err) => { window.__res.ready = false; window.__res.error = String(err && err.message || err); });
+  } catch (err) {
+    window.__res.ready = false; window.__res.error = 'import/mount threw: ' + err;
+  }
+</script>
+</body>
+</html>
