@@ -286,3 +286,4 @@ body { position: relative; }
 @media (max-width: 640px) { .ms-link { display: inline-flex; align-items: center; min-height: 44px; } }
 .get-again { align-items: center; }
 @media (max-width: 640px) { .ms .ms-link { display: inline-flex; align-items: center; min-height: 44px; } }
+#ms-pause { min-width: 44px; justify-content: center; }
