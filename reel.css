@@ -287,3 +287,5 @@ body { position: relative; }
 .get-again { align-items: center; }
 @media (max-width: 640px) { .ms .ms-link { display: inline-flex; align-items: center; min-height: 44px; } }
 #ms-pause { min-width: 44px; justify-content: center; }
+/* coil scaled 0.74 to sit inside the screen; strokes widened so the tape keeps its weight */
+.kv-tape, .kv-ticks { stroke-width: 11.5; }
