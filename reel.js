@@ -288,6 +288,15 @@
   function placeHero() {
     const W = root.clientWidth, hr = sticky.getBoundingClientRect(), gr = $('.hero-grid').getBoundingClientRect();
     const narrow = innerWidth <= 860;
+    if (innerWidth <= 640) {
+      // phones: the app's screen is the picture that sells it, so it gets 42 % of the width; the spool stands beside it on the same floor
+      const w = gr.width, pw = Math.round(w * 0.42), ph = Math.round((pw - 16) * 2400 / 1080 + 16), S = w * 1.08, top = 20;
+      stageEl.style.height = `${top + ph + 8}px`;
+      Object.assign(slot.style, { left: `${(gr.left - 0.30 * S).toFixed(0)}px`, top: `${(top + ph - 0.98 * S).toFixed(0)}px`, width: `${S.toFixed(0)}px`, bottom: 'auto' });
+      Object.assign(wrapPhone.style, { left: `${(gr.right - pw).toFixed(0)}px`, top: `${top}px`, width: `${pw}px`, right: 'auto', translate: 'none' });
+      wrapPhone.classList.remove('callouts-right');
+      return;
+    }
     let l, r, t, b;
     if (narrow) {
       l = gr.left; r = gr.right; t = 0;

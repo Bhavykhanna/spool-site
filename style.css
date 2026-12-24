@@ -196,3 +196,19 @@ nav .nav-cta:hover { color: var(--on-accent); background: #ffc95c; }
   .foot-col a, .foot-base a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 .foot-brand p { text-wrap: balance; }
+
+/* ---------------- phones (640 px and down): one compact footer instead of two thirds of a screen. The PC footer is his "op" one: leave it ---------------- */
+@media (max-width: 640px) {
+  :root { --section: 56px; }
+  .foot { padding-top: var(--s4); }
+  .foot-in { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 var(--s3); padding-bottom: var(--s2); }
+  .foot-brand p { display: none; }
+  .foot-col { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 0; }
+  @supports (grid-template-columns: subgrid) { .foot-col { display: grid; grid-template-columns: subgrid; } }
+  .foot-col a { justify-self: center; padding: 0; font-size: clamp(0.8125rem, 3.9vw, 0.9375rem); white-space: nowrap; }
+  .foot-col a:first-child { justify-self: start; } .foot-col a:last-child { justify-self: end; }
+  .foot-base { justify-content: space-between; gap: 0 var(--s3); padding-block: var(--s1) var(--s2); font-size: clamp(0.75rem, 3.5vw, 0.8125rem); }
+}
+
+/* phones: the header's "Get Spool" is always on screen, so the page's own copies go (his pick: more room for the hero) */
+@media (max-width: 640px) { main .btn[href$="#get"] { display: none; } }

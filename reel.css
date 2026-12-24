@@ -289,3 +289,20 @@ body { position: relative; }
 #ms-pause { min-width: 44px; justify-content: center; }
 /* coil scaled 0.74 to sit inside the screen; strokes widened so the tape keeps its weight */
 .kv-tape, .kv-ticks { stroke-width: 11.5; }
+
+/* the cards' loops rest while a card is off screen (each loop's own shorthand used to switch them back on) */
+.feat:not(.on) .art :is(i, b) { animation-play-state: paused !important; }
+
+/* ---------------- phones (640 px and down) ---------------- */
+@media (max-width: 640px) {
+  .actions, .facts-line { margin-top: 0; }
+  .actions { gap: var(--s2) var(--s5); }
+  .hero-text { gap: var(--s4) var(--s5); }
+  .rail-view { scroll-padding-inline: var(--gutter); padding-bottom: 0; }   /* a card snaps to the text's left edge, not the glass */
+  .rail-track { padding-top: 0; gap: var(--s4); }
+  .rail-tape { display: none; }                                            /* only a stub showed between two cards */
+  .rail-sticky { gap: var(--s5); }
+  .get { padding-block: var(--s6) var(--section); gap: var(--s4); }
+  .get-again { margin-top: 0; }
+  .faq a { display: inline; padding-block: 12px; }                         /* a word in a sentence: same tap height, no push on the line */
+}
