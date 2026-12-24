@@ -1,3 +1,18 @@
+// Phones: a closed "On this page" list on the long pages, made from their headings (doc.css hides it on wide screens)
+(() => {
+  const doc = document.querySelector('.doc'), short = doc && doc.querySelector('.short'), heads = doc ? [...doc.querySelectorAll('h2')] : [];
+  if (!short || heads.length < 6) return;
+  const box = document.createElement('details'), sum = document.createElement('summary'), nav = document.createElement('nav');
+  box.className = 'doc-toc'; sum.textContent = 'On this page'; nav.setAttribute('aria-label', 'On this page');
+  heads.forEach((h, n) => {
+    h.id ||= `part-${n + 1}`;
+    const a = document.createElement('a');
+    a.href = `#${h.id}`; a.textContent = h.textContent.trim();
+    a.addEventListener('click', () => { box.open = false; }); // closed first, so the jump lands on the heading
+    nav.append(a);
+  });
+  box.append(sum, nav); short.after(box);
+})();
 // The side tape on the text pages: a spool rolls down with the scroll, unwinding (and back up, rewinding);
 // the words on the tape name the section beside them.
 (() => {

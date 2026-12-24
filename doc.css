@@ -45,3 +45,33 @@
 .doc-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); margin-top: var(--s6); }
 .doc-end .link { display: inline-flex; align-items: center; min-height: 44px; }
 .brand { min-height: 44px; }
+
+/* ---------------- phones (640 px and down) ---------------- */
+.doc-toc { display: none; }
+@media (max-width: 640px) {
+  .doc { padding-block: var(--s6) var(--s7); gap: var(--s3); }
+  .doc h2 { margin-top: var(--s5); }
+  .doc .short { padding: var(--s4); margin-top: var(--s2); }
+  .doc ul { padding-left: 1.05rem; }
+  .doc .short ul { padding-left: 0.95rem; }
+  .doc :target { scroll-margin-top: 0; }           /* the page's own scroll padding already clears the header */
+  .side-tape { --sp: 26px; }                       /* both rims stay on the glass */
+  .doc .contact-dot { display: none; } .doc .contact-dot + a { display: flex; width: fit-content; align-items: center; min-height: 44px; }
+  .doc-end { margin-top: var(--s4); gap: var(--s2) var(--s5); }
+  /* a long page gets a way to jump: nobody reads a policy top to bottom (doc.js fills it from the headings) */
+  .doc-toc { display: block; border: 1px solid var(--line); border-radius: var(--r-m); }
+  .doc-toc summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 var(--s4); font-weight: 600; cursor: pointer; list-style: none; }
+  .doc-toc summary::-webkit-details-marker { display: none; }
+  .doc-toc summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .doc-toc[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .doc-toc nav { display: grid; justify-items: stretch; gap: 0; padding: 0 var(--s4) var(--s2); }
+  .doc-toc nav a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--line); color: #c8c5cc; font-size: var(--t-sm); line-height: 1.35; text-decoration: none; }
+}
+/* phones: the end of a page is full width and centred, like the footer under it. With "Get Spool" gone the link next to it is the action, so it looks like a button */
+@media (max-width: 640px) {
+  .doc-end { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+  .doc-end .btn { width: 100%; }
+  .doc-end .link { justify-content: center; }
+  .doc-end .btn[href$="#get"] + .link { min-height: 48px; border-radius: var(--r-pill); background: var(--raised); color: var(--text); text-decoration: none; }
+  .doc-end .btn[href$="#get"] + .link:active { background: #2e2e35; }
+}
